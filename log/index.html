@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<title>Training Log</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --orange: #fc4c02;
+    --bg: #f5f5f3; --card: #fff; --text: #242428; --muted: #6d6d78; --line: #e6e6eb; --empty: #ececf0;
+    --o1: #ffd2bd; --o2: #ff9d70; --o3: #fc4c02;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e10; --card: #1c1c1f; --text: #f2f2f4; --muted: #9a9aa5; --line: #2c2c31; --empty: #2a2a30;
+            --o1: #5a2410; --o2: #a83a0d; --o3: #fc4c02; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Helvetica Neue", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+  }
+  main { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 2px; }
+  header h1 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; }
+  header h1 span { color: var(--orange); }
+  .card { background: var(--card); border-radius: 14px; padding: 16px; }
+  .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .row-head { display: flex; justify-content: space-between; align-items: center; }
+  .row-head > span:last-child { font-size: 13px; color: var(--muted); }
+
+  /* sport filter, like Strava's sport toggle */
+  .seg { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .seg button { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--line); background: var(--card);
+    color: var(--text); font: 600 14px inherit; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .seg button svg { width: 16px; height: 16px; }
+  .seg button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* live session */
+  .live { background: var(--orange); color: #fff; text-align: center; padding: 22px 16px; }
+  .live .label { color: rgba(255,255,255,.88); display: inline-flex; align-items: center; gap: 6px; }
+  .live .label svg { width: 16px; height: 16px; }
+  .live .clock { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; margin: 6px 0 2px; }
+  .live p { font-size: 14px; opacity: .9; }
+  .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  .streak { display: flex; align-items: center; gap: 14px; }
+  .flame { width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, var(--orange) 14%, transparent); display: grid; place-items: center; flex: none; }
+  .flame svg { width: 30px; height: 30px; }
+  .streak .big { font-size: 34px; font-weight: 800; line-height: 1; }
+  .streak .big small { font-size: 16px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .streak .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-radius: 14px; overflow: hidden; }
+  .stats div { background: var(--card); padding: 14px 10px; }
+  .stats b { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  /* monthly calendar (Strava style) */
+  .month-nav { display: flex; align-items: center; gap: 4px; }
+  .month-nav button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--empty); color: var(--text); font-size: 16px; cursor: pointer; }
+  .month-nav button:disabled { opacity: .35; }
+  .mtitle { font-size: 20px; font-weight: 800; margin-top: 10px; }
+  .msub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 0; margin-top: 14px; text-align: center; }
+  .mgrid .dow { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .mday { position: relative; height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mday .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+  .mday.on .dot { background: var(--orange); color: #fff; }
+  .mday.on .dot svg { width: 18px; height: 18px; }
+  .mday.today .dot { box-shadow: 0 0 0 2px var(--text); }
+  .mday.on.today .dot { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--orange); }
+  .mday.future { opacity: .4; }
+  .mday .multi { position: absolute; right: 2px; top: 1px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 10px; font-weight: 800; display: grid; place-items: center; padding: 0 3px; }
+
+  /* progress dots: active days out of days elapsed this month */
+  .pdots { display: grid; gap: 3px; margin-top: 12px; }
+  .pdots i { aspect-ratio: 1; max-width: 10px; width: 100%; border-radius: 50%; background: var(--empty); }
+  .pdots i.f { background: var(--orange); }
+  .pdots i.r { background: transparent; box-shadow: inset 0 0 0 1.5px var(--empty); }
+
+  .chart svg { width: 100%; height: auto; display: block; margin-top: 12px; overflow: visible; }
+  .chart text { font-size: 10px; fill: var(--muted); font-family: inherit; }
+
+  .split { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .split .r { display: grid; grid-template-columns: 24px 70px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+  .split .r svg { width: 20px; height: 20px; }
+  .split .bar { height: 8px; border-radius: 4px; background: var(--empty); overflow: hidden; }
+  .split .bar i { display: block; height: 100%; background: var(--orange); border-radius: 4px; }
+  .split .r b { font-variant-numeric: tabular-nums; font-size: 13px; }
+
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .badge { text-align: center; font-size: 11px; color: var(--muted); }
+  .badge .medal { width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--empty); color: var(--muted); }
+  .badge.got .medal { background: linear-gradient(145deg, #ff8a3d, var(--orange)); color: #fff; box-shadow: 0 4px 12px rgba(252,76,2,.3); }
+  .badge.got { color: var(--text); }
+
+  .act { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .feed .label + .act { border-top: 0; }
+  .act .ic { width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--orange) 14%, transparent); display: grid; place-items: center; flex: none; }
+  .act .ic svg { width: 20px; height: 20px; }
+  .act .t { flex: 1; min-width: 0; }
+  .act .t b { display: block; font-size: 15px; }
+  .act .t small { font-size: 12px; color: var(--muted); }
+  .act .d { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; font-size: 15px; }
+  .act .d small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .act button { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 4px 2px 4px 8px; cursor: pointer; }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 0 2px; }
+
+  .btn { width: 100%; height: 50px; border: 0; border-radius: 25px; font: 700 16px inherit; font-family: inherit; cursor: pointer; }
+  .btn.go { background: var(--orange); color: #fff; }
+  .btn.stop { background: #fff; color: var(--orange); }
+  .btn.ghost { background: var(--empty); color: var(--text); }
+  .tools { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
+  .tools button, .tools label { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
+
+  /* bottom sheet: sport picker / finish */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; background: var(--card); border-radius: 20px 20px 0 0;
+    padding: 10px 18px max(22px, env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    max-width: 520px; margin: 0 auto; }
+  .open .scrim { opacity: 1; pointer-events: auto; }
+  .open .sheet { transform: none; }
+  .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+  .sheet h2 { font-size: 20px; font-weight: 800; text-align: center; }
+  .sheet p { font-size: 14px; color: var(--muted); text-align: center; margin-top: 4px; }
+  .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 12px; }
+  .pick button { height: 104px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: 700 15px inherit; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+  .pick button svg { width: 34px; height: 34px; }
+  .pick button:active { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .pick button:active svg * { stroke: #fff; }
+  .field { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; }
+  .field input { flex: 1; height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text);
+    font: 700 22px inherit; font-family: inherit; padding: 0 14px; text-align: center; }
+  .field span { font-weight: 700; color: var(--muted); }
+  .sheet .btn + .btn { margin-top: 8px; }
+
+  .toast { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translate(-50%, -140%);
+    background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 22px; font-weight: 700; font-size: 15px;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1); z-index: 20; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .toast.show { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<main id="app"></main>
+<div id="sheetWrap"><div class="scrim" onclick="closeSheet()"></div><div class="sheet" id="sheet"></div></div>
+<script>
+const KEY = "trainingLog.v1", MAX_MS = 3 * 3600e3, DEBOUNCE_MS = 60e3, DAY = 864e5;
+const S = (p, c = "#fc4c02") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const SP = {
+  gym:    { name: "Gym",    verb: "Workout", p: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>' },
+  run:    { name: "Run",    verb: "Run",     p: '<circle cx="14.5" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 2.5V21M6 12.5l2.5-3.5 4-1 3 3.5 3 1M11 15l1.5-6"/>' },
+  tennis: { name: "Tennis", verb: "Match",   p: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>' },
+};
+const icon = (sp, c) => S(SP[sp].p, c);
+const FLAME = '<svg viewBox="0 0 24 24" fill="#fc4c02"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.4 2-3.5C17.5 10.5 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10 10.5 8 12 2z"/></svg>';
+
+const blank = () => ({ active: null, workouts: [] });
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { return blank(); } };
+const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+let data = load(), filter = "all", monthOffset = 0;
+
+// ---------- logging ----------
+function closeStale() {
+  if (data.active && Date.now() - data.active.s > MAX_MS) {
+    data.workouts.push({ ...data.active, e: data.active.s + MAX_MS, auto: true });
+    data.active = null; save(data); return true;
+  }
+}
+function begin(sport) {
+  data.active = { s: Date.now(), sport }; save(data); closeSheet();
+  toast(`${SP[sport].name} started`); render();
+}
+function finish(km) {
+  const a = data.active; if (!a) return;
+  const w = { s: a.s, e: Date.now(), sport: a.sport };
+  if (km > 0) w.km = Math.round(km * 100) / 100;
+  data.workouts.push(w); data.active = null; save(data); closeSheet();
+  toast(`✅ ${SP[w.sport].name} saved · ${fmtDur(w.e - w.s)}`); render();
+}
+function askSport() {
+  openSheet(`<h2>What are you doing?</h2><p>Pick one to start the timer</p>
+    <div class="pick">${Object.keys(SP).map(k => `<button onclick="begin('${k}')">${icon(k)}${SP[k].name}</button>`).join("")}</div>
+    <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
+function askFinish() {
+  const a = data.active; if (!a) return;
+  if (a.sport === "run") {
+    openSheet(`<h2>Finish run</h2><p>${fmtDur(Date.now() - a.s)} · add distance (optional)</p>
+      <div class="field"><input id="km" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.0"><span>km</span></div>
+      <button class="btn go" onclick="finish(parseFloat(document.getElementById('km').value))">Save Run</button>
+      <button class="btn ghost" onclick="closeSheet()">Keep Going</button>`);
+  } else {
+    openSheet(`<h2>Finish ${SP[a.sport].name.toLowerCase()}?</h2><p>${fmtDur(Date.now() - a.s)} so far</p>
+      <div style="height:18px"></div>
+      <button class="btn go" onclick="finish()">Save ${SP[a.sport].verb}</button>
+      <button class="btn ghost" onclick="closeSheet()">Keep Going</button>`);
+  }
+}
+function handleTap() {
+  const now = Date.now(), last = data.workouts[data.workouts.length - 1];
+  if (closeStale()) toast("Last session auto-ended at 3h");
+  if (data.active) {
+    if (now - data.active.s < DEBOUNCE_MS) return toast("Already started");
+    askFinish();
+  } else {
+    if (last && now - last.e < DEBOUNCE_MS) return toast("Just saved");
+    askSport();
+  }
+}
+
+// ---------- helpers ----------
+const pad = n => String(n).padStart(2, "0");
+function fmtDur(ms) { const m = Math.round(ms / 6e4); return m < 60 ? m + "m" : Math.floor(m / 60) + "h " + pad(m % 60) + "m"; }
+function fmtClock(ms) { const s = Math.floor(ms / 1e3); return Math.floor(s / 3600) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60); }
+function dayStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function weekStart(t) { const d = new Date(dayStart(t)); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function addDays(t, n) { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); }
+const dayKey = t => new Date(t).toDateString();
+const mins = w => (w.e - w.s) / 6e4;
+
+function weeklyStreak(W) {
+  const weeks = new Set(W.map(w => weekStart(w.s))); if (data.active) weeks.add(weekStart(data.active.s));
+  let wk = weekStart(Date.now()); if (!weeks.has(wk)) wk = addDays(wk, -7);   // current week still in play
+  let n = 0; while (weeks.has(wk)) { n++; wk = addDays(wk, -7); } return n;
+}
+function bestWeekly(W) {
+  const ws = [...new Set(W.map(w => weekStart(w.s)))].sort((a, b) => a - b);
+  let best = 0, cur = 0, prev = null;
+  for (const w of ws) { cur = prev !== null && Math.round((w - prev) / (7 * DAY)) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = w; }
+  return best;
+}
+
+// ---------- render ----------
+function render() {
+  const now = Date.now(), ALL = data.workouts;
+  const W = filter === "all" ? ALL : ALL.filter(w => w.sport === filter);
+  const thisWk = weekStart(now), wkW = W.filter(w => w.s >= thisWk);
+  const streak = weeklyStreak(ALL), best = Math.max(bestWeekly(ALL), streak);
+  const totalKm = W.reduce((a, w) => a + (w.km || 0), 0);
+
+  // --- monthly calendar ---
+  const base = new Date(); base.setDate(1); base.setHours(0, 0, 0, 0); base.setMonth(base.getMonth() + monthOffset);
+  const mStart = base.getTime(), mEnd = new Date(base.getFullYear(), base.getMonth() + 1, 1).getTime();
+  const daysIn = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  const byDay = {}; W.filter(w => w.s >= mStart && w.s < mEnd).forEach(w => (byDay[dayKey(w.s)] ||= []).push(w));
+  if (data.active && data.active.s >= mStart && (filter === "all" || data.active.sport === filter)) (byDay[dayKey(data.active.s)] ||= []).push({ ...data.active, e: now });
+  const today = dayStart(now), lead = (base.getDay() + 6) % 7;
+  let mcells = ["M", "T", "W", "T", "F", "S", "S"].map(d => `<div class="dow">${d}</div>`).join("") + "<div></div>".repeat(lead);
+  let activeDays = 0, elapsed = 0;
+  for (let i = 0; i < daysIn; i++) {
+    const d = addDays(mStart, i), list = byDay[dayKey(d)] || [];
+    if (d <= today) elapsed++;
+    if (list.length) activeDays++;
+    const top = list.slice().sort((a, b) => mins(b) - mins(a))[0];
+    mcells += `<div class="mday${list.length ? " on" : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}">
+      <span class="dot">${top ? icon(top.sport, "#fff") : i + 1}</span>${list.length > 1 ? `<span class="multi">${list.length}</span>` : ""}</div>`;
+  }
+  const monthMin = Object.values(byDay).flat().reduce((a, w) => a + mins(w), 0);
+  const dots = Array.from({ length: daysIn }, (_, i) => `<i class="${i < activeDays ? "f" : i < elapsed ? "" : "r"}"></i>`).join("");
+  const mName = base.toLocaleDateString("en", { month: "long", year: monthOffset ? "numeric" : undefined });
+
+  // --- 12-week chart ---
+  const weeks = []; for (let i = 11; i >= 0; i--) { const s = addDays(thisWk, -7 * i); weeks.push({ s, m: W.filter(w => w.s >= s && w.s < addDays(s, 7)).reduce((a, w) => a + mins(w), 0) }); }
+  const maxM = Math.max(60, ...weeks.map(w => w.m)), bw = 300 / 12;
+  const bars = weeks.map((w, i) => {
+    const h = Math.max(w.m ? 3 : 2, (w.m / maxM) * 90), x = i * bw + 4, cur = i === 11;
+    const lbl = i % 3 === 2 || cur ? `<text x="${x + (bw - 8) / 2}" y="112" text-anchor="middle">${cur ? "This wk" : new Date(w.s).toLocaleDateString("en", { month: "short", day: "numeric" })}</text>` : "";
+    return `<rect x="${x}" y="${96 - h}" width="${bw - 8}" height="${h}" rx="3" fill="${w.m ? "#fc4c02" : "var(--empty)"}" opacity="${cur || !w.m ? 1 : .75}"/>${lbl}`;
+  }).join("");
+
+  // --- sport split (all-time) ---
+  const split = Object.keys(SP).map(k => ({ k, n: ALL.filter(w => w.sport === k).length, m: ALL.filter(w => w.sport === k).reduce((a, w) => a + mins(w), 0) }));
+  const maxSplit = Math.max(1, ...split.map(s => s.m));
+
+  const total = ALL.length, runs = ALL.filter(w => w.sport === "run"), runKm = runs.reduce((a, w) => a + (w.km || 0), 0);
+  const BADGES = [
+    ["1", "First activity", total >= 1], ["50", "50 activities", total >= 50], ["4W", "4-week streak", best >= 4], ["12W", "12-week streak", best >= 12],
+    ["5K", "First 5K run", runs.some(w => w.km >= 5)], ["50K", "50 km run", runKm >= 50], ["🎾", "10 tennis", ALL.filter(w => w.sport === "tennis").length >= 10], ["🏋", "25 gym", ALL.filter(w => w.sport === "gym").length >= 25],
+  ];
+
+  const feed = W.slice().reverse().slice(0, 20).map(w => {
+    const idx = ALL.indexOf(w), d = new Date(w.s);
+    const when = d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }) + " · " + d.toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
+    const pace = w.km ? `${Math.floor(mins(w) / w.km)}:${pad(Math.round((mins(w) / w.km % 1) * 60))} /km` : "";
+    return `<div class="act"><span class="ic">${icon(w.sport)}</span><span class="t"><b>${SP[w.sport].name}</b><small>${when}${w.auto ? " · auto-ended" : ""}</small></span>
+      <span class="d">${w.km ? w.km.toFixed(2) + " km" : fmtDur(w.e - w.s)}${w.km ? `<small>${fmtDur(w.e - w.s)} · ${pace}</small>` : ""}</span><button aria-label="Delete" onclick="del(${idx})">×</button></div>`;
+  }).join("") || `<p class="empty">Nothing logged yet. Tap your sticker to start.</p>`;
+
+  const a = data.active;
+  document.getElementById("app").innerHTML = `
+    <header><h1>Training Log<span>.</span></h1></header>
+    ${a ? `
+      <section class="card live">
+        <div class="label"><span class="pulse"></span>${icon(a.sport, "#fff")} ${SP[a.sport].name} in progress</div>
+        <div class="clock" id="clock">${fmtClock(now - a.s)}</div>
+        <p>Tap your sticker again to finish</p>
+        <button class="btn stop" style="margin-top:16px" onclick="askFinish()">Finish</button>
+      </section>` : ""}
+    <div class="seg">${[["all", "All"], ...Object.keys(SP).map(k => [k, SP[k].name])].map(([k, n]) =>
+      `<button class="${filter === k ? "on" : ""}" onclick="filter='${k}';render()">${k === "all" ? "" : icon(k, filter === k ? "currentColor" : "#fc4c02")}${n}</button>`).join("")}</div>
+    <section class="card streak">
+      <span class="flame">${FLAME}</span>
+      <div><div class="big">${streak}<small>week${streak === 1 ? "" : "s"}</small></div>
+      <div class="sub">Weekly streak · best ${best} week${best === 1 ? "" : "s"}</div></div>
+    </section>
+    <section class="stats">
+      <div><span class="label">This week</span><b>${wkW.length}</b></div>
+      <div><span class="label">Time</span><b>${fmtDur(wkW.reduce((x, w) => x + (w.e - w.s), 0))}</b></div>
+      <div>${filter === "run" ? `<span class="label">Distance</span><b>${totalKm.toFixed(1)} km</b>` : `<span class="label">All time</span><b>${W.length}</b>`}</div>
+    </section>
+    <section class="card">
+      <div class="row-head"><span class="label">Calendar</span>
+        <span class="month-nav"><button onclick="monthOffset--;render()" aria-label="Previous month">‹</button><button onclick="monthOffset++;render()" ${monthOffset >= 0 ? "disabled" : ""} aria-label="Next month">›</button></span></div>
+      <div class="mtitle">${mName}</div>
+      <div class="msub">${activeDays} active day${activeDays === 1 ? "" : "s"} · ${fmtDur(monthMin * 6e4)}</div>
+      <div class="pdots" style="grid-template-columns:repeat(${daysIn},1fr)" aria-label="${activeDays} of ${daysIn} days">${dots}</div>
+      <div class="mgrid">${mcells}</div>
+    </section>
+    <section class="card chart">
+      <div class="row-head"><span class="label">Last 12 weeks</span><span>${Math.round(weeks.reduce((x, w) => x + w.m, 0) / 60)}h total</span></div>
+      <svg viewBox="0 0 300 116" role="img" aria-label="Minutes per week">${bars}</svg>
+    </section>
+    ${filter === "all" ? `<section class="card"><span class="label">By sport · all time</span><div class="split">${split.map(s =>
+      `<div class="r">${icon(s.k)}<span>${SP[s.k].name}</span><span class="bar"><i style="width:${(s.m / maxSplit) * 100}%"></i></span><b>${s.n} · ${fmtDur(s.m * 6e4)}</b></div>`).join("")}</div></section>` : ""}
+    <section class="card">
+      <span class="label">Trophies</span>
+      <div class="badges">${BADGES.map(([m, t, got]) => `<div class="badge ${got ? "got" : ""}"><div class="medal">${m}</div>${t}</div>`).join("")}</div>
+    </section>
+    <section class="card feed"><span class="label" style="display:block;margin-bottom:4px">Activities</span>${feed}</section>
+    ${a ? "" : `<button class="btn go" onclick="askSport()">Start Activity</button>`}
+    <div class="tools"><button onclick="exportData()">Back up</button><label>Restore<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>`;
+}
+
+function openSheet(html) { document.getElementById("sheet").innerHTML = '<div class="grab"></div>' + html; document.getElementById("sheetWrap").className = "open"; }
+function closeSheet() { document.getElementById("sheetWrap").className = ""; }
+function del(i) { if (confirm("Delete this activity?")) { data.workouts.splice(i, 1); save(data); render(); } }
+function exportData() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  a.download = "training-log-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+}
+function importData(inp) {
+  const f = inp.files[0]; if (!f) return;
+  f.text().then(t => { const d = JSON.parse(t); if (!Array.isArray(d.workouts)) throw 0; data = d; save(data); render(); toast("Restored " + d.workouts.length + " activities"); })
+    .catch(() => toast("That file isn't a training log backup"));
+}
+let tt; function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
+
+// ---------- boot ----------
+const q = new URLSearchParams(location.search);
+render();
+if (q.has("tap")) { history.replaceState(null, "", location.pathname); handleTap(); }
+else if (closeStale()) { toast("Last session auto-ended at 3h"); render(); }
+setInterval(() => { const c = document.getElementById("clock"); if (c && data.active) c.textContent = fmtClock(Date.now() - data.active.s); }, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { data = load(); render(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c9d6ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2a44" media="(prefers-color-scheme: dark)">
+<title>Adam Elbortokally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --top: #c9d6ea; --bottom: #f4f6fa; --glow: rgba(255,255,255,.55);
+    --label: #000;
+    --label2: rgba(60,60,67,.6);
+    --sep: rgba(60,60,67,.18);
+    --glass: rgba(255,255,255,.55);
+    --glass-edge: rgba(255,255,255,.9);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --tint: #0a84ff;
+    --blob1: #a5c8ff; --blob2: #ffc2d6; --blob3: #c9f2dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --top: #1b2a44; --bottom: #05070c; --glow: rgba(90,130,210,.28);
+      --label: #fff;
+      --label2: rgba(235,235,245,.6);
+      --sep: rgba(84,84,88,.5);
+      --glass: rgba(44,44,46,.45);
+      --glass-edge: rgba(255,255,255,.18);
+      --glass-shadow: 0 8px 40px rgba(0,0,0,.5);
+      --blob1: #1d3f8f; --blob2: #6b1f4a; --blob3: #0f5240;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--top) 0%, var(--bottom) 78%) fixed;
+    color: var(--label);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex; justify-content: center; align-items: center;
+    padding: max(56px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: ""; position: fixed; z-index: -1; left: 50%; top: 22%;
+    width: 520px; height: 520px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+  }
+  main { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge), inset 0 0 0 .5px var(--glass-edge);
+  }
+
+  .avatar {
+    width: 128px; height: 128px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "Alex Brush", "Snell Roundhand", cursive;
+    font-size: 64px; line-height: 1; padding-top: 6px; padding-right: 4px;
+    color: var(--label);
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  h1 {
+    margin-top: 20px; font-size: clamp(26px, 8.6vw, 34px); white-space: nowrap; font-weight: 700; letter-spacing: .37px;
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    animation: rise .7s .06s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sub { margin-top: 4px; font-size: 17px; color: var(--label2); animation: rise .7s .1s cubic-bezier(.2,.8,.2,1) both; }
+
+  .save {
+    margin-top: 28px; width: 100%; height: 52px; border: 0; border-radius: 26px;
+    background: var(--tint); color: #fff;
+    font: 600 17px/1 -apple-system, system-ui, sans-serif; letter-spacing: -.41px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 20px rgba(10,132,255,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    cursor: pointer; transition: transform .2s cubic-bezier(.2,.8,.2,1), filter .2s;
+    animation: rise .7s .14s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .save:active { transform: scale(.97); filter: brightness(.92); }
+  .save svg { width: 20px; height: 20px; }
+
+  .list {
+    margin-top: 28px; width: 100%; border-radius: 26px; overflow: hidden;
+    animation: rise .7s .18s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .row {
+    display: flex; align-items: center; gap: 14px; padding: 0 18px 0 14px; height: 60px;
+    color: inherit; text-decoration: none; position: relative;
+    transition: background .15s;
+  }
+  .row:active { background: rgba(127,127,127,.15); }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 62px; right: 0; height: .5px; background: var(--sep); }
+  .icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+  .icon svg { width: 20px; height: 20px; }
+  .ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .sc { background: #fffc00; }
+  .tt { background: #000; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.25); }
+  .text { flex: 1; min-width: 0; }
+  .text b { display: block; font-size: 17px; font-weight: 400; letter-spacing: -.41px; }
+  .text small { display: block; font-size: 13px; color: var(--label2); margin-top: 1px; }
+  .chev { width: 8px; height: 14px; color: var(--label2); opacity: .7; }
+
+  .share {
+    margin-top: 20px; background: none; border: 0; color: var(--tint);
+    font: 400 17px -apple-system, system-ui, sans-serif; cursor: pointer; padding: 10px;
+    animation: rise .7s .22s cubic-bezier(.2,.8,.2,1) both;
+  }
+  footer { margin-top: 28px; font-size: 12px; color: var(--label2); }
+  @media (max-height: 700px) {
+    body { padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: 20px; }
+    .avatar { width: 104px; height: 104px; font-size: 52px; }
+    h1 { margin-top: 14px; font-size: clamp(26px, 8.6vw, 30px); }
+    .save { margin-top: 20px; }
+    .list { margin-top: 20px; }
+    .row { height: 54px; }
+    .share { margin-top: 10px; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar glass" aria-hidden="true">AE</div>
+  <h1>Adam Elbortokally</h1>
+  <p class="sub">Tap to connect</p>
+
+  <button class="save" id="save">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 8v6M16 11h6"/></svg>
+    Save My Contact
+  </button>
+
+  <nav class="list glass">
+    <a class="row" href="https://www.instagram.com/adam.ftb.2011/">
+      <span class="icon ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="#fff" stroke="none"/></svg></span>
+      <span class="text"><b>Instagram</b><small>@adam.ftb.2011</small></span>
+      <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l6 6-6 6"/></svg>
+    </a>
+    <a class="row" href="https://www.snapchat.com/add/adam.ftb">
+      <span class="icon sc"><svg viewBox="0 0 24 24"><path fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round" d="M12 2.5c3.3 0 5.6 2.5 5.6 5.7v2.4c.5.3 1.2.1 1.7-.1.7-.2 1.2.6.6 1.1-.6.5-2 .9-2.3 1.4.6 1.9 2.2 3.4 4 4 .5.2.4.8-.1 1-.8.3-1.8.4-2.1.7-.2.3-.1 1-.5 1.2-.6.2-1.5-.2-2.6 0-1.2.2-2 1.6-4.3 1.6s-3.1-1.4-4.3-1.6c-1.1-.2-2 .2-2.6 0-.4-.2-.3-.9-.5-1.2-.3-.3-1.3-.4-2.1-.7-.5-.2-.6-.8-.1-1 1.8-.6 3.4-2.1 4-4-.3-.5-1.7-.9-2.3-1.4-.6-.5-.1-1.3.6-1.1.5.2 1.2.4 1.7.1V8.2c0-3.2 2.3-5.7 5.6-5.7z"/></svg></span>
+      <span class="text"><b>Snapchat</b><small>adam.ftb</small></span>
+      <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l6 6-6 6"/></svg>
+    </a>
+    <a class="row" href="https://www.tiktok.com/@adam.ftb">
+      <span class="icon tt"><svg viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-.8 -.6)" d="M16.6 3c.4 2.3 1.9 3.9 4.2 4.1v3.1c-1.5.1-2.9-.4-4.2-1.2v5.9c0 3.6-2.9 6.1-6.2 6.1-3.4 0-6-2.7-6-6 0-3.5 3.1-6.3 6.9-5.8v3.2c-1.8-.5-3.7.7-3.7 2.6 0 1.5 1.2 2.7 2.8 2.7 1.6 0 2.9-1.1 2.9-3V3h3.3z"/><path fill="#fe2c55" transform="translate(.8 .6)" d="M16.6 3c.4 2.3 1.9 3.9 4.2 4.1v3.1c-1.5.1-2.9-.4-4.2-1.2v5.9c0 3.6-2.9 6.1-6.2 6.1-3.4 0-6-2.7-6-6 0-3.5 3.1-6.3 6.9-5.8v3.2c-1.8-.5-3.7.7-3.7 2.6 0 1.5 1.2 2.7 2.8 2.7 1.6 0 2.9-1.1 2.9-3V3h3.3z"/><path fill="#fff" d="M16.6 3c.4 2.3 1.9 3.9 4.2 4.1v3.1c-1.5.1-2.9-.4-4.2-1.2v5.9c0 3.6-2.9 6.1-6.2 6.1-3.4 0-6-2.7-6-6 0-3.5 3.1-6.3 6.9-5.8v3.2c-1.8-.5-3.7.7-3.7 2.6 0 1.5 1.2 2.7 2.8 2.7 1.6 0 2.9-1.1 2.9-3V3h3.3z"/></svg></span>
+      <span class="text"><b>TikTok</b><small>@adam.ftb</small></span>
+      <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <button class="share" id="share">Share Card</button>
+</main>
+<script>
+  // Contact details are encoded so they don't appear as plain text in the page
+  const c = JSON.parse(atob("eyJ0IjoiKzIwMTA3MDc3NzQxNyIsImUiOiJlbGJvcnRva2FsbHlhZGFtQGdtYWlsLmNvbSJ9"));
+  document.getElementById("save").onclick = () => {
+    const vcf = [
+      "BEGIN:VCARD", "VERSION:3.0",
+      "N:Elbortokally;Adam;;;", "FN:Adam Elbortokally",
+      "TEL;TYPE=CELL:" + c.t,
+      "EMAIL;TYPE=INTERNET:" + c.e,
+      "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/adam.ftb.2011/",
+      "X-SOCIALPROFILE;TYPE=snapchat:https://www.snapchat.com/add/adam.ftb",
+      "X-SOCIALPROFILE;TYPE=tiktok:https://www.tiktok.com/@adam.ftb",
+      "END:VCARD"
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
+    a.download = "Adam Elbortokally.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.getElementById("share").onclick = async () => {
+    const data = { title: "Adam Elbortokally", url: location.href };
+    if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+    else { await navigator.clipboard.writeText(location.href); document.getElementById("share").textContent = "Link Copied"; }
+  };
+</script>
+</body>
+</html>
