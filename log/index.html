@@ -5,37 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
 <title>Training Log</title>
 <style>
   :root {
     color-scheme: light dark;
     --orange: #fc4c02;
-    --bg: #f5f5f3; --card: #fff; --text: #242428; --muted: #6d6d78; --line: #e6e6eb; --empty: #ececf0;
+    --bg: #f3f5f8; --card: #fff; --text: #141922; --muted: #5e6778; --line: #dde2ea; --empty: #e6eaf0;
+    --inj: #b8860b; --rest: #3a7ca5; --done: #2bb673;
+    --cond: "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif;
     --o1: #ffd2bd; --o2: #ff9d70; --o3: #fc4c02;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e0e10; --card: #1c1c1f; --text: #f2f2f4; --muted: #9a9aa5; --line: #2c2c31; --empty: #2a2a30;
+    :root { --bg: #0f1319; --card: #181d26; --text: #eef1f5; --muted: #8a93a3; --line: #252b36; --empty: #232a35;
             --o1: #5a2410; --o2: #a83a0d; --o3: #fc4c02; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Helvetica Neue", system-ui, sans-serif;
     background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
-    padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
   }
   main { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 2px; }
-  header h1 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; }
+  header h1 { font-family: var(--cond); font-size: 28px; font-weight: 700; letter-spacing: -.2px; }
   header h1 span { color: var(--orange); }
-  .card { background: var(--card); border-radius: 14px; padding: 16px; }
-  .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .card { border-top: 1px solid var(--line); padding: 20px 2px 4px; }
+  .label { font-family: var(--cond); font-size: 19px; font-weight: 700; color: var(--text); }
+  .card.live, .card.injury, .card.sync { border: 0; background: var(--card); border-radius: 16px; padding: 16px; }
+  .card.live { background: var(--orange); }
+  .hero { padding: 6px 2px 2px; }
+  .hz { display: flex; align-items: flex-end; gap: 12px; }
+  .num { font-family: var(--cond); font-size: 96px; font-weight: 700; line-height: .82; letter-spacing: -3px; color: var(--orange); font-variant-numeric: tabular-nums; }
+  .cap { padding-bottom: 4px; } .cap b { display: block; font-family: var(--cond); font-size: 22px; font-weight: 700; line-height: 1.05; }
+  .cap span { font-size: 13px; color: var(--muted); }
+  .goal { margin-left: auto; text-align: right; background: none; border: 0; color: var(--text); font-family: inherit; padding: 0 0 4px; cursor: pointer; }
+  .goal b { display: block; font-family: var(--cond); font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .goal span { font-size: 13px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .goal.hit b { color: var(--done); }
+  .lane { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 20px; }
+  .lane div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .lane i { width: 100%; height: 70px; border-radius: 10px; background: var(--empty); display: grid; place-items: center; }
+  .lane i svg { width: 22px; height: 22px; }
+  .lane .on i { background: var(--orange); } .lane .inj i { background: var(--inj); } .lane .rest i { background: var(--rest); }
+  .lane .today { color: var(--text); } .lane .today i { box-shadow: inset 0 0 0 2px var(--text); }
+  .lane .on.today i { box-shadow: none; }
+  .lane .future i { background: none; box-shadow: inset 0 0 0 1.5px var(--empty); }
+  .wk { display: flex; gap: 18px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .wk b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .btn.fab { width: auto; position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: 448px; margin: 0 auto; z-index: 5; box-shadow: 0 8px 24px rgba(252,76,2,.35); }
   .row-head { display: flex; justify-content: space-between; align-items: center; }
   .row-head > span:last-child { font-size: 13px; color: var(--muted); }
 
   /* sport filter, like Strava's sport toggle */
   .seg { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-  .seg button { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--line); background: var(--card);
+  .seg button { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--line); background: none;
     color: var(--text); font: 600 14px inherit; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .seg button svg { width: 16px; height: 16px; }
   .seg button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -44,7 +68,7 @@
   .live { background: var(--orange); color: #fff; text-align: center; padding: 22px 16px; }
   .live .label { color: rgba(255,255,255,.88); display: inline-flex; align-items: center; gap: 6px; }
   .live .label svg { width: 16px; height: 16px; }
-  .live .clock { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; margin: 6px 0 2px; }
+  .live .clock { font-family: var(--cond); font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; margin: 6px 0 2px; }
   .live p { font-size: 14px; opacity: .9; }
   .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
@@ -64,7 +88,7 @@
   .month-nav { display: flex; align-items: center; gap: 4px; }
   .month-nav button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--empty); color: var(--text); font-size: 16px; cursor: pointer; }
   .month-nav button:disabled { opacity: .35; }
-  .mtitle { font-size: 20px; font-weight: 800; margin-top: 10px; }
+  .mtitle { font-family: var(--cond); font-size: 19px; font-weight: 700; }
   .msub { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 0; margin-top: 14px; text-align: center; }
   .mgrid .dow { font-size: 11px; font-weight: 700; color: var(--muted); }
@@ -108,7 +132,8 @@
   .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
   .badge { text-align: center; font-size: 11px; color: var(--muted); }
   .badge .medal { width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--empty); color: var(--muted); }
-  .badge.got .medal { background: linear-gradient(145deg, #ff8a3d, var(--orange)); color: #fff; box-shadow: 0 4px 12px rgba(252,76,2,.3); }
+  .badge .medal { font-family: var(--cond); font-size: 18px; }
+  .badge.got .medal { background: var(--orange); color: #fff; }
   .badge.got { color: var(--text); }
 
   .act { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -118,7 +143,7 @@
   .act .t { flex: 1; min-width: 0; }
   .act .t b { display: block; font-size: 15px; }
   .act .t small { font-size: 12px; color: var(--muted); }
-  .act .d { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; font-size: 15px; }
+  .act .d { font-family: var(--cond); font-size: 18px !important; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; font-size: 15px; }
   .act .d small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
   .act button { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 4px 2px 4px 8px; cursor: pointer; }
   .empty { color: var(--muted); font-size: 14px; padding: 8px 0 2px; }
@@ -309,6 +334,13 @@ function render() {
   const dots = Array.from({ length: daysIn }, (_, i) => `<i class="${i < activeDays ? "f" : i < elapsed ? "" : "r"}"></i>`).join("");
   const mName = base.toLocaleDateString("en", { month: "long", year: monthOffset ? "numeric" : undefined });
 
+  // --- this week's lane ---
+  const lane = ["M", "T", "W", "T", "F", "S", "S"].map((l, i) => {
+    const d = addDays(thisWk, i), list = ALL.filter(w => dayStart(w.s) === d), act = data.active && dayStart(data.active.s) === d;
+    const top = list.slice().sort((x, y) => mins(y) - mins(x))[0] || (act ? data.active : null), p = !top && d <= today && pauseOn(d);
+    return `<div class="${top ? "on" : p ? PAUSE[kindOf(p)].cls : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}"><i>${top ? icon(top.sport, "#fff") : ""}</i>${l}</div>`;
+  }).join("");
+
   // --- 12-week chart ---
   const weeks = []; for (let i = 11; i >= 0; i--) { const s = addDays(thisWk, -7 * i); weeks.push({ s, m: W.filter(w => w.s >= s && w.s < addDays(s, 7)).reduce((a, w) => a + mins(w), 0) }); }
   const maxM = Math.max(60, ...weeks.map(w => w.m)), bw = 300 / 12;
@@ -348,22 +380,15 @@ function render() {
       </section>` : ""}
     <div class="seg">${[["all", "All"], ...Object.keys(SP).map(k => [k, SP[k].name])].map(([k, n]) =>
       `<button class="${filter === k ? "on" : ""}" onclick="filter='${k}';render()">${k === "all" ? "" : icon(k, filter === k ? "currentColor" : "#fc4c02")}${n}</button>`).join("")}</div>
-    <section class="card streak">
-      <span class="flame">${FLAME}</span>
-      <div><div class="big">${streak}<small>week${streak === 1 ? "" : "s"}</small></div>
-      <div class="sub">Weekly streak · best ${best} week${best === 1 ? "" : "s"}</div></div>
-      <button class="ring" onclick="askGoal()" aria-label="Weekly goal"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--empty)" stroke-width="4"/>
-        <circle cx="18" cy="18" r="15" fill="none" stroke="${allWk >= goal ? "#2bb673" : "#fc4c02"}" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100, allWk / goal * 100)} 100"/></svg><span>${allWk}/${goal}</span></button>
-    </section>
-    <section class="stats">
-      <div><span class="label">This week</span><b>${wkW.length}</b></div>
-      <div><span class="label">Time</span><b>${fmtDur(wkW.reduce((x, w) => x + (w.e - w.s), 0))}</b></div>
-      <div>${filter === "run" ? `<span class="label">Distance</span><b>${totalKm.toFixed(1)} km</b>` : `<span class="label">All time</span><b>${W.length}</b>`}</div>
+    <section class="hero">
+      <div class="hz"><span class="num">${streak}</span><span class="cap"><b>week${streak === 1 ? "" : "s"}<br>streak</b><span>Best ${best}</span></span>
+        <button class="goal ${allWk >= goal ? "hit" : ""}" onclick="askGoal()" aria-label="Change weekly goal"><b>${allWk}/${goal}</b><span>weekly goal</span></button></div>
+      <div class="lane">${lane}</div>
+      <div class="wk"><span><b>${fmtDur(wkW.reduce((x, w) => x + (w.e - w.s), 0))}</b> this week</span>${filter === "run" ? `<span><b>${totalKm.toFixed(1)} km</b> run</span>` : `<span><b>${W.length}</b> all time</span>`}</div>
     </section>
     <section class="card">
-      <div class="row-head"><span class="label">Calendar</span>
+      <div class="row-head"><span class="mtitle">${mName}</span>
         <span class="month-nav"><button onclick="monthOffset--;render()" aria-label="Previous month">‹</button><button onclick="monthOffset++;render()" ${monthOffset >= 0 ? "disabled" : ""} aria-label="Next month">›</button></span></div>
-      <div class="mtitle">${mName}</div>
       <div class="msub">${activeDays} active day${activeDays === 1 ? "" : "s"} · ${fmtDur(monthMin * 6e4)}</div>
       <div class="pdots" style="grid-template-columns:repeat(${daysIn},1fr)" aria-label="${activeDays} of ${daysIn} days">${dots}</div>
       <div class="mgrid">${mcells}</div>
@@ -372,7 +397,7 @@ function render() {
       <div class="row-head"><span class="label">Last 12 weeks</span><span>${Math.round(weeks.reduce((x, w) => x + w.m, 0) / 60)}h total</span></div>
       <svg viewBox="0 0 300 116" role="img" aria-label="Minutes per week">${bars}</svg>
     </section>
-    ${filter === "all" ? `<section class="card"><span class="label">By sport · all time</span><div class="split">${split.map(s =>
+    ${filter === "all" ? `<section class="card"><span class="label">By sport</span><div class="split">${split.map(s =>
       `<div class="r">${icon(s.k)}<span>${SP[s.k].name}</span><span class="bar"><i style="width:${(s.m / maxSplit) * 100}%"></i></span><b>${s.n} · ${fmtDur(s.m * 6e4)}</b></div>`).join("")}</div></section>` : ""}
     <section class="card">
       <span class="label">Trophies</span>
@@ -380,7 +405,7 @@ function render() {
     </section>
     <section class="card feed"><span class="label" style="display:block;margin-bottom:4px">Activities</span>${feed}</section>
     ${injuredNow() ? `<section class="card injury ${kindOf(injuredNow()) === "rest" ? "rest" : ""}"><span class="t"><b>${PAUSE[kindOf(injuredNow())].name}</b>Day ${Math.round((dayStart(now) - injuredNow().s) / DAY) + 1}. Your streak is on hold.</span><button onclick="endInjury()">${kindOf(injuredNow()) === "rest" ? "End break" : "I'm back"}</button></section>` : ""}
-    ${a ? "" : `<button class="btn go" onclick="askSport()">Start Activity</button>`}
+    ${a ? "" : `<button class="btn go fab" onclick="askSport()">Start activity</button>`}
     ${window.Android ? syncPanel() : ""}
     <div class="tools">${injuredNow() ? "" : `<button onclick="askInjury()">Pause streak</button>`}<button onclick="exportData()">Back up</button>${window.Android && Android.checkUpdate ? `<button onclick="Android.checkUpdate()">Check for updates</button>` : ""}<label>Restore<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>`;
 }
