@@ -74,7 +74,19 @@
   .mday.on .dot svg { width: 18px; height: 18px; }
   .mday.today .dot { box-shadow: 0 0 0 2px var(--text); }
   .mday.on.today .dot { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--orange); }
+  .mday.inj .dot { background: #b8860b; color: #fff; }
+  .mday.rest .dot { background: #3a7ca5; color: #fff; }
+  .injury.rest { border-left-color: #3a7ca5; } .injury.rest button { background: #3a7ca5; }
+  .ring { margin-left: auto; position: relative; width: 58px; height: 58px; border: 0; background: none; padding: 0; color: var(--text); cursor: pointer; }
+  .ring svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+  .ring span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .goals { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 8px; }
+  .goals button { height: 44px; border-radius: 12px; border: 0; background: var(--empty); color: var(--text); font: 800 16px inherit; font-family: inherit; }
+  .goals button.on { background: var(--orange); color: #fff; }
   .mday.future { opacity: .4; }
+  .injury { display: flex; align-items: center; gap: 12px; border-left: 4px solid #b8860b; }
+  .injury .t { flex: 1; font-size: 14px; color: var(--muted); } .injury .t b { display: block; color: var(--text); font-size: 15px; }
+  .injury button { background: #b8860b; color: #fff; border: 0; border-radius: 18px; height: 36px; padding: 0 16px; font: 700 14px inherit; font-family: inherit; }
   .mday .multi { position: absolute; right: 2px; top: 1px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 10px; font-weight: 800; display: grid; place-items: center; padding: 0 3px; }
 
   /* progress dots: active days out of days elapsed this month */
@@ -115,6 +127,14 @@
   .btn.go { background: var(--orange); color: #fff; }
   .btn.stop { background: #fff; color: var(--orange); }
   .btn.ghost { background: var(--empty); color: var(--text); }
+  .sync { display: flex; align-items: center; gap: 12px; }
+  .sync .t { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); }
+  .sync .t b { display: block; color: var(--text); font-size: 15px; }
+  .sync button { background: var(--empty); color: var(--text); border: 0; border-radius: 18px; height: 36px; padding: 0 16px; font: 700 14px inherit; font-family: inherit; }
+  .sync button.go { background: var(--orange); color: #fff; }
+  .sheet ol { margin: 4px 0 16px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .sheet ol b { color: var(--text); }
+  .sheet .link { color: var(--orange); background: none; border: 0; font: inherit; padding: 0; text-decoration: underline; }
   .tools { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
   .tools button, .tools label { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 
@@ -207,10 +227,10 @@ function handleTap() {
   const now = Date.now(), last = data.workouts[data.workouts.length - 1];
   if (closeStale()) toast("Last session auto-ended at 3h");
   if (data.active) {
-    if (now - data.active.s < DEBOUNCE_MS) return toast("Already started");
-    askFinish();
+    if (now - data.active.s < 10000) return toast("Already started");
+    closeSheet(); finish();
   } else {
-    if (last && now - last.e < DEBOUNCE_MS) return toast("Just saved");
+    if (last && now - last.e < 10000) return toast("Just saved");
     askSport();
   }
 }
@@ -225,15 +245,36 @@ function addDays(t, n) { const d = new Date(t); d.setDate(d.getDate() + n); retu
 const dayKey = t => new Date(t).toDateString();
 const mins = w => (w.e - w.s) / 6e4;
 
+const injuries = () => data.injuries || [];
+const pauseOn = d => injuries().find(r => d >= r.s && d <= (r.e ?? dayStart(Date.now())));
+const injuredOn = d => !!pauseOn(d);
+const PAUSE = { injury: { name: "Injury pause", color: "#b8860b", cls: "inj", end: "Welcome back" }, rest: { name: "Rest break", color: "#3a7ca5", cls: "rest", end: "Break over. Let's go" } };
+const kindOf = r => r.kind === "rest" ? "rest" : "injury";
+const injuryWeek = wk => { for (let i = 0; i < 7; i++) if (injuredOn(addDays(wk, i))) return true; return false; };
+const injuredNow = () => injuries().find(r => r.e == null);
+function startInjury(kind = "injury") { (data.injuries ||= []).push({ s: dayStart(Date.now()), e: null, kind }); save(data); closeSheet(); toast(PAUSE[kind].name + " started. Your streak is safe."); render(); }
+function endInjury() { const r = injuredNow(); if (!r) return; r.e = dayStart(Date.now()); save(data); toast(PAUSE[kindOf(r)].end); render(); }
+function askGoal() {
+  const g = data.goal || 3;
+  openSheet(`<h2>Weekly goal</h2><p>How many sessions do you want each week?</p>
+    <div class="goals">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="${n === g ? "on" : ""}" onclick="data.goal=${n};save(data);closeSheet();render()">${n}</button>`).join("")}</div>`);
+}
+function askInjury() {
+  openSheet(`<h2>Pause your streak?</h2><p>Your weekly streak waits for you instead of resetting. Injury days show in yellow, rest days in blue.</p>
+    <div style="height:18px"></div><button class="btn go" style="background:#b8860b" onclick="startInjury('injury')">I'm injured</button>
+    <button class="btn go" style="background:#3a7ca5" onclick="startInjury('rest')">Taking a break</button>
+    <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
 function weeklyStreak(W) {
   const weeks = new Set(W.map(w => weekStart(w.s))); if (data.active) weeks.add(weekStart(data.active.s));
   let wk = weekStart(Date.now()); if (!weeks.has(wk)) wk = addDays(wk, -7);   // current week still in play
-  let n = 0; while (weeks.has(wk)) { n++; wk = addDays(wk, -7); } return n;
+  let n = 0; while (weeks.has(wk) || injuryWeek(wk)) { if (weeks.has(wk)) n++; wk = addDays(wk, -7); if (wk < Date.now() - 520 * 7 * DAY) break; } return n;
 }
 function bestWeekly(W) {
   const ws = [...new Set(W.map(w => weekStart(w.s)))].sort((a, b) => a - b);
   let best = 0, cur = 0, prev = null;
-  for (const w of ws) { cur = prev !== null && Math.round((w - prev) / (7 * DAY)) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = w; }
+  const bridged = (a, b) => { for (let k = addDays(a, 7); k < b; k = addDays(k, 7)) if (!injuryWeek(k)) return false; return true; };
+  for (const w of ws) { cur = prev !== null && bridged(prev, w) ? cur + 1 : 1; best = Math.max(best, cur); prev = w; }
   return best;
 }
 
@@ -243,6 +284,8 @@ function render() {
   const W = filter === "all" ? ALL : ALL.filter(w => w.sport === filter);
   const thisWk = weekStart(now), wkW = W.filter(w => w.s >= thisWk);
   const streak = weeklyStreak(ALL), best = Math.max(bestWeekly(ALL), streak);
+  const goal = data.goal || 3, allWk = ALL.filter(w => w.s >= thisWk).length + (data.active ? 1 : 0);
+  if (window.Android && Android.widget) try { Android.widget(streak, allWk, goal, injuredNow() ? PAUSE[kindOf(injuredNow())].name : ""); } catch (e) {}
   const totalKm = W.reduce((a, w) => a + (w.km || 0), 0);
 
   // --- monthly calendar ---
@@ -259,7 +302,7 @@ function render() {
     if (d <= today) elapsed++;
     if (list.length) activeDays++;
     const top = list.slice().sort((a, b) => mins(b) - mins(a))[0];
-    mcells += `<div class="mday${list.length ? " on" : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}">
+    mcells += `<div class="mday${list.length ? " on" : ""}${!list.length && d <= today && pauseOn(d) ? " " + PAUSE[kindOf(pauseOn(d))].cls : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}">
       <span class="dot">${top ? icon(top.sport, "#fff") : i + 1}</span>${list.length > 1 ? `<span class="multi">${list.length}</span>` : ""}</div>`;
   }
   const monthMin = Object.values(byDay).flat().reduce((a, w) => a + mins(w), 0);
@@ -289,7 +332,7 @@ function render() {
     const idx = ALL.indexOf(w), d = new Date(w.s);
     const when = d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }) + " · " + d.toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
     const pace = w.km ? `${Math.floor(mins(w) / w.km)}:${pad(Math.round((mins(w) / w.km % 1) * 60))} /km` : "";
-    return `<div class="act"><span class="ic">${icon(w.sport)}</span><span class="t"><b>${SP[w.sport].name}</b><small>${when}${w.auto ? " · auto-ended" : ""}</small></span>
+    return `<div class="act"><span class="ic">${icon(w.sport)}</span><span class="t"><b>${SP[w.sport].name}</b><small>${when}${w.auto ? " · auto-ended" : ""}${w.hr ? " · ♥ " + Math.round(w.hr) : ""}</small></span>
       <span class="d">${w.km ? w.km.toFixed(2) + " km" : fmtDur(w.e - w.s)}${w.km ? `<small>${fmtDur(w.e - w.s)} · ${pace}</small>` : ""}</span><button aria-label="Delete" onclick="del(${idx})">×</button></div>`;
   }).join("") || `<p class="empty">Nothing logged yet. Tap your sticker to start.</p>`;
 
@@ -309,6 +352,8 @@ function render() {
       <span class="flame">${FLAME}</span>
       <div><div class="big">${streak}<small>week${streak === 1 ? "" : "s"}</small></div>
       <div class="sub">Weekly streak · best ${best} week${best === 1 ? "" : "s"}</div></div>
+      <button class="ring" onclick="askGoal()" aria-label="Weekly goal"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--empty)" stroke-width="4"/>
+        <circle cx="18" cy="18" r="15" fill="none" stroke="${allWk >= goal ? "#2bb673" : "#fc4c02"}" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100, allWk / goal * 100)} 100"/></svg><span>${allWk}/${goal}</span></button>
     </section>
     <section class="stats">
       <div><span class="label">This week</span><b>${wkW.length}</b></div>
@@ -334,14 +379,21 @@ function render() {
       <div class="badges">${BADGES.map(([m, t, got]) => `<div class="badge ${got ? "got" : ""}"><div class="medal">${m}</div>${t}</div>`).join("")}</div>
     </section>
     <section class="card feed"><span class="label" style="display:block;margin-bottom:4px">Activities</span>${feed}</section>
+    ${injuredNow() ? `<section class="card injury ${kindOf(injuredNow()) === "rest" ? "rest" : ""}"><span class="t"><b>${PAUSE[kindOf(injuredNow())].name}</b>Day ${Math.round((dayStart(now) - injuredNow().s) / DAY) + 1}. Your streak is on hold.</span><button onclick="endInjury()">${kindOf(injuredNow()) === "rest" ? "End break" : "I'm back"}</button></section>` : ""}
     ${a ? "" : `<button class="btn go" onclick="askSport()">Start Activity</button>`}
-    <div class="tools"><button onclick="exportData()">Back up</button><label>Restore<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>`;
+    ${window.Android ? syncPanel() : ""}
+    <div class="tools">${injuredNow() ? "" : `<button onclick="askInjury()">Pause streak</button>`}<button onclick="exportData()">Back up</button>${window.Android && Android.checkUpdate ? `<button onclick="Android.checkUpdate()">Check for updates</button>` : ""}<label>Restore<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>`;
 }
 
 function openSheet(html) { document.getElementById("sheet").innerHTML = '<div class="grab"></div>' + html; document.getElementById("sheetWrap").className = "open"; }
 function closeSheet() { document.getElementById("sheetWrap").className = ""; }
-function del(i) { if (confirm("Delete this activity?")) { data.workouts.splice(i, 1); save(data); render(); } }
+function del(i) {
+  if (!confirm("Delete this activity?")) return;
+  const w = data.workouts[i]; if (w.sid) (data.skip ||= []).push(w.sid);
+  data.workouts.splice(i, 1); save(data); render();
+}
 function exportData() {
+  if (window.Android) return Android.saveBackup(JSON.stringify(data), "training-log-" + new Date().toISOString().slice(0, 10) + ".json");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = "training-log-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
@@ -352,6 +404,51 @@ function importData(inp) {
     .catch(() => toast("That file isn't a training log backup"));
 }
 let tt; function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
+
+// ---------- Huawei Health sync (app only: Huawei Health → intervals.icu → here) ----------
+const SYNC_SPORT = {
+  Run: "run", TrailRun: "run", VirtualRun: "run",
+  WeightTraining: "gym", Workout: "gym", Crossfit: "gym", HighIntensityIntervalTraining: "gym",
+  Tennis: "tennis", Squash: "tennis", Badminton: "tennis", Pickleball: "tennis", Racquetball: "tennis", Padel: "tennis",
+};
+function ago(t) { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; }
+function syncPanel() {
+  if (!Android.connected()) return `<section class="card sync"><span class="t"><b>Huawei Health</b>Bring in workouts from your watch</span><button class="go" onclick="askKey()">Connect</button></section>`;
+  const t = Android.lastSync();
+  return `<section class="card sync"><span class="t"><b>Huawei Health</b>${t ? "Synced " + ago(t) : "Not synced yet"}</span>
+    <button onclick="Android.sync()">Sync</button><button aria-label="Disconnect" onclick="if(confirm('Disconnect Huawei Health?'))Android.disconnect()">×</button></section>`;
+}
+function askKey() {
+  openSheet(`<h2>Connect Huawei Health</h2><p>Your workouts reach this app through intervals.icu, a free training site.</p>
+    <ol><li>Sign up at <button class="link" onclick="Android.open('https://intervals.icu')">intervals.icu</button></li>
+    <li>In intervals.icu, open <b>Settings</b>, then <b>Connections</b>, and connect <b>HUAWEI Health</b></li>
+    <li>In Huawei Health, open <b>Me</b>, then <b>3rd Party Services</b>, and link <b>Health Service Kit</b></li>
+    <li>Back in intervals.icu <b>Settings</b>, find <b>Developer Settings</b> and copy your <b>API key</b></li></ol>
+    <div class="field"><input id="apikey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste API key"></div>
+    <button class="btn go" onclick="Android.connect(document.getElementById('apikey').value)">Connect</button>
+    <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
+function syncImport(acts, loud) {
+  const skip = new Set(data.skip || []), other = {}; let added = 0, merged = 0;
+  for (const a of acts) {
+    const sport = SYNC_SPORT[a.type];
+    if (!sport) { other[a.type] = (other[a.type] || 0) + 1; continue; }
+    if (skip.has(a.id)) continue;
+    const s = Date.parse(a.start), e = s + a.elapsed * 1e3, extra = {};
+    if (a.hr) extra.hr = a.hr; if (a.kcal) extra.kcal = Math.round(a.kcal);
+    if (sport === "run" && a.m > 0) extra.km = Math.round(a.m / 10) / 100;
+    let w = data.workouts.find(x => x.sid === a.id);
+    if (w) { Object.assign(w, extra); continue; }
+    // same session you already logged with the sticker: add the watch's numbers to it instead of a duplicate
+    w = data.workouts.find(x => !x.sid && x.sport === sport && x.s < e + 6e5 && x.e > s - 6e5);
+    if (w) { w.sid = a.id; for (const k in extra) if (w[k] == null) w[k] = extra[k]; merged++; continue; }
+    data.workouts.push({ s, e, sport, sid: a.id, ...extra }); added++;
+  }
+  data.workouts.sort((x, y) => x.s - y.s); save(data); render();
+  const missed = Object.entries(other).map(([k, n]) => n + " " + k.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()).join(", ");
+  if (added || merged) toast(`${added} new from your watch${merged ? ", " + merged + " matched" : ""}${missed ? ". Skipped " + missed : ""}`);
+  else if (loud) toast(missed ? "Nothing new. Skipped " + missed : "Already up to date");
+}
 
 // ---------- boot ----------
 const q = new URLSearchParams(location.search);
