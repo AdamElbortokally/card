@@ -1,6 +1,6 @@
 {
- "versionCode": 5,
- "versionName": "1.5",
+ "versionCode": 6,
+ "versionName": "1.6",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "New Routes tab: pick a distance and get 3 running loops from home, open in Google Maps or save as GPX for your watch"
+ "notes": "Samsung watches: connect Samsung Health through Health Connect (Android 14+), no account needed"
 }
