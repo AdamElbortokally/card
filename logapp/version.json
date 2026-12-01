@@ -1,6 +1,6 @@
 {
- "versionCode": 4,
- "versionName": "1.4",
+ "versionCode": 5,
+ "versionName": "1.5",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "New Progress tab: fitness curve, weekly effort, month comparison, records and race estimates"
+ "notes": "New Routes tab: pick a distance and get 3 running loops from home, open in Google Maps or save as GPX for your watch"
 }
