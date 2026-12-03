@@ -1,6 +1,6 @@
 {
- "versionCode": 6,
- "versionName": "1.6",
+ "versionCode": 7,
+ "versionName": "1.7",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "Samsung watches: connect Samsung Health through Health Connect (Android 14+), no account needed"
+ "notes": "Goal rings (steps from your watch count toward fitness), run mode with GPS and spoken km splits, plan your week with reminders, and a shareable weekly recap."
 }
