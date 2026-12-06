@@ -1,6 +1,6 @@
 {
- "versionCode": 2,
- "versionName": "1.2",
+ "versionCode": 3,
+ "versionName": "1.3",
  "url": "https://adamelbortokally.github.io/card/scentapp/ScentShelf.apk",
- "notes": "First version: your shelf, daily pick, layering lab, focus timer, note, home-screen widget, free Ask Claude via the Claude app"
+ "notes": "Hide the app icon from More and open Scent Shelf from its widget"
 }
