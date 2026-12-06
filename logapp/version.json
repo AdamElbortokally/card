@@ -1,6 +1,6 @@
 {
- "versionCode": 7,
- "versionName": "1.7",
+ "versionCode": 8,
+ "versionName": "1.8",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "Goal rings (steps from your watch count toward fitness), run mode with GPS and spoken km splits, plan your week with reminders, and a shareable weekly recap."
+ "notes": "Weeks now run Sunday to Saturday: week strip, calendar, rings, streak, plan and recap."
 }
