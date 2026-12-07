@@ -1,6 +1,6 @@
 {
- "versionCode": 4,
- "versionName": "1.4",
+ "versionCode": 5,
+ "versionName": "1.5",
  "url": "https://adamelbortokally.github.io/card/alarm/TapAlarm.apk",
- "notes": "Updates now arrive inside the app."
+ "notes": "Skip next alarm: skip one morning without turning the alarm off"
 }
