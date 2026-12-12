@@ -160,6 +160,41 @@
   .sheet ol { margin: 4px 0 16px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.55; }
   .sheet ol b { color: var(--text); }
   .sheet .link { color: var(--orange); background: none; border: 0; font: inherit; padding: 0; text-decoration: underline; }
+  /* rings */
+  .rings { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+  .rings > svg { width: 116px; height: 116px; flex: none; }
+  .rrows { flex: 1; display: grid; gap: 7px; font-size: 13px; color: var(--muted); }
+  .rrows div { display: flex; align-items: baseline; gap: 7px; }
+  .rrows i { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+  .rrows b { font-family: var(--cond); font-size: 19px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .rrows em { font-style: normal; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 6px; background: var(--empty); }
+  .rrows .add { color: var(--orange); font-weight: 700; }
+  .rweek { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 14px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .rweek svg { width: 34px; height: 34px; display: block; margin: 0 auto 3px; }
+  .rweek .today { color: var(--text); }
+  .rstreak { margin-top: 10px; font-size: 13px; color: var(--muted); } .rstreak b { color: var(--text); }
+  .rform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .rform label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .rform input { height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: 700 16px inherit; font-family: inherit; padding: 0 12px; width: 100%; }
+  .sheet h3 { font-size: 15px; margin: 14px 0 0; }
+  /* plan + share */
+  .hacts { display: flex; gap: 8px; margin-top: 14px; }
+  .hacts button { height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--line); background: none; color: var(--text); font: 700 13px inherit; font-family: inherit; cursor: pointer; }
+  .lane .plan i { background: none; box-shadow: none; border: 2px dashed var(--orange); }
+  .lane .plan i svg { opacity: .8; }
+  .mday.plan .dot { border: 2px dashed var(--orange); }
+  .mday.plan .dot svg { width: 16px; height: 16px; }
+  .today-plan { margin-top: 10px; font-size: 14px; color: var(--muted); } .today-plan b { color: var(--orange); }
+  .prow { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .prow > span { width: 42px; font-weight: 800; }
+  .prow button { flex: 1; height: 38px; border-radius: 10px; border: 1.5px solid var(--line); background: none; color: var(--text); font: 700 12px inherit; font-family: inherit; display: grid; place-items: center; }
+  .prow button svg { width: 18px; height: 18px; }
+  .prow button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .recap-img { width: 100%; border-radius: 14px; margin: 12px 0; display: block; }
+  /* run mode */
+  .gps { margin-top: 10px; display: flex; gap: 18px; align-items: baseline; font-size: 14px; }
+  .gps b { font-family: var(--cond); font-size: 30px; font-variant-numeric: tabular-nums; }
+  .live .gpsbtn { margin-top: 12px; background: rgba(255,255,255,.2); color: #fff; }
   .tools { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
   .tools button, .tools label { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 
@@ -189,6 +224,63 @@
     background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 22px; font-weight: 700; font-size: 15px;
     transition: transform .4s cubic-bezier(.2,.8,.2,1); z-index: 20; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
   .toast.show { transform: translate(-50%, 0); }
+  /* Log / Progress switch */
+  .views { display: flex; background: var(--empty); border-radius: 17px; padding: 3px; }
+  .views button { height: 28px; padding: 0 11px; border: 0; border-radius: 14px; background: none; color: var(--muted); font: 700 13px inherit; font-family: inherit; cursor: pointer; }
+  .views button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  /* progress */
+  .fit .chart svg { margin-top: 16px; }
+  .chart svg text { font-size: 10px; fill: var(--muted); }
+  .legend { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend b { color: var(--text); font-variant-numeric: tabular-nums; margin-left: 2px; }
+  .zone { margin-top: 14px; background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .zone b { display: block; color: var(--text); font-size: 15px; }
+  .num.sm { font-size: 56px; letter-spacing: -1.5px; }
+  .effort { display: flex; align-items: flex-end; gap: 12px; margin-top: 12px; }
+  .effort .msg { font-size: 14px; color: var(--muted); padding-bottom: 4px; line-height: 1.35; }
+  .rangebar { position: relative; height: 12px; border-radius: 6px; background: var(--empty); margin-top: 14px; overflow: hidden; }
+  .rangebar .band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--done) 35%, transparent); }
+  .rangebar .fill { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 3px; background: var(--orange); }
+  .rangebar .fill.over { background: var(--inj); }
+  .wk8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 16px; align-items: end; }
+  .wk8 div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wk8 i { width: 100%; border-radius: 4px; background: var(--empty); }
+  .wk8 .cur i { background: var(--orange); } .wk8 .cur { color: var(--text); font-weight: 700; }
+  .cmp { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border-radius: 14px; overflow: hidden; margin-top: 12px; }
+  .cmp div { background: var(--card); padding: 12px 14px; }
+  .cmp span { font-size: 13px; color: var(--muted); }
+  .cmp b { display: block; font-family: var(--cond); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .cmp small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cmp small.up { color: var(--done); }
+  .recs { display: flex; flex-direction: column; margin-top: 6px; }
+  .recs div { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .recs div:first-child { border-top: 0; }
+  .recs svg { width: 22px; height: 22px; flex: none; }
+  .recs span { flex: 1; } .recs small { display: block; font-size: 12px; color: var(--muted); }
+  .recs b { font-family: var(--cond); font-size: 19px; font-variant-numeric: tabular-nums; }
+  /* routes */
+  .rmapwrap { position: relative; margin: 0 -16px; }
+  #rmap { height: 46vh; min-height: 300px; background: var(--empty); }
+  .leaflet-container { background: var(--empty); font: inherit; }
+  .leaflet-control-attribution { background: color-mix(in srgb, var(--card) 80%, transparent) !important; color: var(--muted) !important; font-size: 9px !important; }
+  .leaflet-control-attribution a { color: inherit !important; }
+  .locate { position: absolute; right: 16px; bottom: 16px; z-index: 500; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--card); color: var(--text); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+  .locate svg { width: 22px; height: 22px; }
+  #rpanel { display: flex; flex-direction: column; gap: 12px; }
+  .rhead { display: flex; align-items: center; gap: 12px; }
+  .rhead .t { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); } .rhead .t b { display: block; color: var(--text); font-size: 15px; }
+  .rhead button { background: var(--empty); color: var(--text); border: 0; border-radius: 18px; height: 36px; padding: 0 14px; font: 700 14px inherit; font-family: inherit; cursor: pointer; }
+  .rhead .back { width: 36px; padding: 0; font-size: 20px; }
+  .btn:disabled { opacity: .5; }
+  .ropts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ropts button { border: 1.5px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 10px 8px; text-align: left; font-family: inherit; cursor: pointer; }
+  .ropts button.on { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+  .ropts b { display: block; font-family: var(--cond); font-size: 22px; font-variant-numeric: tabular-nums; }
+  .ropts span { display: block; font-size: 13px; color: var(--muted); } .ropts small { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .racts .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .feed .act .t { cursor: pointer; }
+  .note { font-size: 12px; color: var(--muted); text-align: center; padding: 8px 12px 0; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -209,11 +301,12 @@ const FLAME = '<svg viewBox="0 0 24 24" fill="#fc4c02"><path d="M12 2c1 3.5-1.5 
 const blank = () => ({ active: null, workouts: [] });
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { return blank(); } };
 const save = d => localStorage.setItem(KEY, JSON.stringify(d));
-let data = load(), filter = "all", monthOffset = 0;
+let data = load(), filter = "all", monthOffset = 0, view = "log";
 
 // ---------- logging ----------
 function closeStale() {
   if (data.active && Date.now() - data.active.s > MAX_MS) {
+    gpsStop(); delete data.active.gps;
     data.workouts.push({ ...data.active, e: data.active.s + MAX_MS, auto: true });
     data.active = null; save(data); return true;
   }
@@ -224,6 +317,7 @@ function begin(sport) {
 }
 function finish(km) {
   const a = data.active; if (!a) return;
+  gpsStop(); R.follow = null;
   const w = { s: a.s, e: Date.now(), sport: a.sport };
   if (km > 0) w.km = Math.round(km * 100) / 100;
   data.workouts.push(w); data.active = null; save(data); closeSheet();
@@ -238,7 +332,7 @@ function askFinish() {
   const a = data.active; if (!a) return;
   if (a.sport === "run") {
     openSheet(`<h2>Finish run</h2><p>${fmtDur(Date.now() - a.s)} · add distance (optional)</p>
-      <div class="field"><input id="km" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.0"><span>km</span></div>
+      <div class="field"><input id="km" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.0" value="${a.gps && gpsNow() && gpsNow().m > 50 ? (gpsNow().m / 1000).toFixed(2) : ""}"><span>km</span></div>
       <button class="btn go" onclick="finish(parseFloat(document.getElementById('km').value))">Save Run</button>
       <button class="btn ghost" onclick="closeSheet()">Keep Going</button>`);
   } else {
@@ -265,7 +359,7 @@ const pad = n => String(n).padStart(2, "0");
 function fmtDur(ms) { const m = Math.round(ms / 6e4); return m < 60 ? m + "m" : Math.floor(m / 60) + "h " + pad(m % 60) + "m"; }
 function fmtClock(ms) { const s = Math.floor(ms / 1e3); return Math.floor(s / 3600) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60); }
 function dayStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
-function weekStart(t) { const d = new Date(dayStart(t)); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function weekStart(t) { const d = new Date(dayStart(t)); d.setDate(d.getDate() - d.getDay()); return d.getTime(); }  // weeks run Sunday to Saturday
 function addDays(t, n) { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); }
 const dayKey = t => new Date(t).toDateString();
 const mins = w => (w.e - w.s) / 6e4;
@@ -310,7 +404,11 @@ function render() {
   const thisWk = weekStart(now), wkW = W.filter(w => w.s >= thisWk);
   const streak = weeklyStreak(ALL), best = Math.max(bestWeekly(ALL), streak);
   const goal = data.goal || 3, allWk = ALL.filter(w => w.s >= thisWk).length + (data.active ? 1 : 0);
+  const doneToday = ALL.some(w => dayStart(w.s) === dayStart(now)), todayPlan = planFor(now);
+  if (window.Android && Android.plan) try { Android.plan(JSON.stringify(data.plan || []), data.planTime || "", doneToday); } catch (e) {}
   if (window.Android && Android.widget) try { Android.widget(streak, allWk, goal, injuredNow() ? PAUSE[kindOf(injuredNow())].name : ""); } catch (e) {}
+  if (view === "progress") return renderProgress();
+  if (view === "routes") return document.getElementById("rmap") ? drawRoutes() : renderRoutes();
   const totalKm = W.reduce((a, w) => a + (w.km || 0), 0);
 
   // --- monthly calendar ---
@@ -319,26 +417,27 @@ function render() {
   const daysIn = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
   const byDay = {}; W.filter(w => w.s >= mStart && w.s < mEnd).forEach(w => (byDay[dayKey(w.s)] ||= []).push(w));
   if (data.active && data.active.s >= mStart && (filter === "all" || data.active.sport === filter)) (byDay[dayKey(data.active.s)] ||= []).push({ ...data.active, e: now });
-  const today = dayStart(now), lead = (base.getDay() + 6) % 7;
-  let mcells = ["M", "T", "W", "T", "F", "S", "S"].map(d => `<div class="dow">${d}</div>`).join("") + "<div></div>".repeat(lead);
+  const today = dayStart(now), lead = base.getDay();
+  let mcells = ["S", "M", "T", "W", "T", "F", "S"].map(d => `<div class="dow">${d}</div>`).join("") + "<div></div>".repeat(lead);
   let activeDays = 0, elapsed = 0;
   for (let i = 0; i < daysIn; i++) {
     const d = addDays(mStart, i), list = byDay[dayKey(d)] || [];
     if (d <= today) elapsed++;
     if (list.length) activeDays++;
     const top = list.slice().sort((a, b) => mins(b) - mins(a))[0];
-    mcells += `<div class="mday${list.length ? " on" : ""}${!list.length && d <= today && pauseOn(d) ? " " + PAUSE[kindOf(pauseOn(d))].cls : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}">
-      <span class="dot">${top ? icon(top.sport, "#fff") : i + 1}</span>${list.length > 1 ? `<span class="multi">${list.length}</span>` : ""}</div>`;
+    const pl = !list.length && d >= today && d < addDays(today, 7) && planFor(d);
+    mcells += `<div class="mday${list.length ? " on" : ""}${!list.length && d <= today && pauseOn(d) ? " " + PAUSE[kindOf(pauseOn(d))].cls : ""}${pl ? " plan" : ""}${d === today ? " today" : ""}${d > today && !pl ? " future" : ""}">
+      <span class="dot">${top ? icon(top.sport, "#fff") : pl ? icon(pl) : i + 1}</span>${list.length > 1 ? `<span class="multi">${list.length}</span>` : ""}</div>`;
   }
   const monthMin = Object.values(byDay).flat().reduce((a, w) => a + mins(w), 0);
   const dots = Array.from({ length: daysIn }, (_, i) => `<i class="${i < activeDays ? "f" : i < elapsed ? "" : "r"}"></i>`).join("");
   const mName = base.toLocaleDateString("en", { month: "long", year: monthOffset ? "numeric" : undefined });
 
   // --- this week's lane ---
-  const lane = ["M", "T", "W", "T", "F", "S", "S"].map((l, i) => {
+  const lane = ["S", "M", "T", "W", "T", "F", "S"].map((l, i) => {
     const d = addDays(thisWk, i), list = ALL.filter(w => dayStart(w.s) === d), act = data.active && dayStart(data.active.s) === d;
-    const top = list.slice().sort((x, y) => mins(y) - mins(x))[0] || (act ? data.active : null), p = !top && d <= today && pauseOn(d);
-    return `<div class="${top ? "on" : p ? PAUSE[kindOf(p)].cls : ""}${d === today ? " today" : ""}${d > today ? " future" : ""}"><i>${top ? icon(top.sport, "#fff") : ""}</i>${l}</div>`;
+    const top = list.slice().sort((x, y) => mins(y) - mins(x))[0] || (act ? data.active : null), p = !top && d <= today && pauseOn(d), pl = !top && !p && d >= today && planFor(d);
+    return `<div class="${top ? "on" : p ? PAUSE[kindOf(p)].cls : pl ? "plan" : ""}${d === today ? " today" : ""}${d > today && !pl ? " future" : ""}"><i>${top ? icon(top.sport, "#fff") : pl ? icon(pl) : ""}</i>${l}</div>`;
   }).join("");
 
   // --- 12-week chart ---
@@ -365,17 +464,17 @@ function render() {
     const when = d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }) + " · " + d.toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
     const pace = w.km ? `${Math.floor(mins(w) / w.km)}:${pad(Math.round((mins(w) / w.km % 1) * 60))} /km` : "";
     return `<div class="act"><span class="ic">${icon(w.sport)}</span><span class="t"><b>${SP[w.sport].name}</b><small>${when}${w.auto ? " · auto-ended" : ""}${w.hr ? " · ♥ " + Math.round(w.hr) : ""}</small></span>
-      <span class="d">${w.km ? w.km.toFixed(2) + " km" : fmtDur(w.e - w.s)}${w.km ? `<small>${fmtDur(w.e - w.s)} · ${pace}</small>` : ""}</span><button aria-label="Delete" onclick="del(${idx})">×</button></div>`;
+      <span class="d">${w.km ? w.km.toFixed(2) + " km" : fmtDur(w.e - w.s)}<small>${w.km ? fmtDur(w.e - w.s) + " · " + pace + " · " : ""}effort ${effort(w)}</small></span><button aria-label="Delete" onclick="del(${idx})">×</button></div>`;
   }).join("") || `<p class="empty">Nothing logged yet. Tap your sticker to start.</p>`;
 
   const a = data.active;
   document.getElementById("app").innerHTML = `
-    <header><h1>Training Log<span>.</span></h1></header>
+    ${hdr()}
     ${a ? `
       <section class="card live">
         <div class="label"><span class="pulse"></span>${icon(a.sport, "#fff")} ${SP[a.sport].name} in progress</div>
         <div class="clock" id="clock">${fmtClock(now - a.s)}</div>
-        <p>Tap your sticker again to finish</p>
+        ${a.sport === "run" && a.gps ? "" : "<p>Tap your sticker again to finish</p>"}${gpsLine(a)}
         <button class="btn stop" style="margin-top:16px" onclick="askFinish()">Finish</button>
       </section>` : ""}
     <div class="seg">${[["all", "All"], ...Object.keys(SP).map(k => [k, SP[k].name])].map(([k, n]) =>
@@ -385,7 +484,10 @@ function render() {
         <button class="goal ${allWk >= goal ? "hit" : ""}" onclick="askGoal()" aria-label="Change weekly goal"><b>${allWk}/${goal}</b><span>weekly goal</span></button></div>
       <div class="lane">${lane}</div>
       <div class="wk"><span><b>${fmtDur(wkW.reduce((x, w) => x + (w.e - w.s), 0))}</b> this week</span>${filter === "run" ? `<span><b>${totalKm.toFixed(1)} km</b> run</span>` : `<span><b>${W.length}</b> all time</span>`}</div>
+      ${todayPlan && !doneToday && !a ? `<div class="today-plan">Today's plan: <b>${SP[todayPlan].name}</b></div>` : ""}
+      <div class="hacts"><button onclick="askPlan()">${(data.plan || []).some(Boolean) ? "Edit plan" : "Plan your week"}</button><button onclick="recap()">Share my week</button></div>
     </section>
+    ${filter === "all" ? ringsCard() : ""}
     <section class="card">
       <div class="row-head"><span class="mtitle">${mName}</span>
         <span class="month-nav"><button onclick="monthOffset--;render()" aria-label="Previous month">‹</button><button onclick="monthOffset++;render()" ${monthOffset >= 0 ? "disabled" : ""} aria-label="Next month">›</button></span></div>
@@ -410,6 +512,436 @@ function render() {
     <div class="tools">${injuredNow() ? "" : `<button onclick="askInjury()">Pause streak</button>`}<button onclick="exportData()">Back up</button>${window.Android && Android.checkUpdate ? `<button onclick="Android.checkUpdate()">Check for updates</button>` : ""}<label>Restore<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>`;
 }
 
+// ---------- progress: fitness & freshness, weekly effort, run records ----------
+function hdr() {
+  return `<header><h1>Training Log<span>.</span></h1><nav class="views">${[["log", "Log"], ["progress", "Progress"], ["routes", "Routes"]].map(([k, n]) =>
+    `<button class="${view === k ? "on" : ""}" onclick="view='${k}';render();scrollTo(0,0)">${n}</button>`).join("")}</nav></header>`;
+}
+// Effort is a training-stress score: an hour flat out at threshold = 100.
+// The watch's own score (from intervals.icu) wins; otherwise it's estimated from heart rate, or from the sport.
+const REST_HR = 60, LT_HR = 170, BASE_IF = { gym: .65, tennis: .75, run: .8 };
+function effort(w) {
+  if (w.load) return w.load;
+  const h = Math.min(mins(w), 180) / 60;
+  const IF = w.hr ? Math.min(1.15, Math.max(.4, (w.hr - REST_HR) / (LT_HR - REST_HR))) : BASE_IF[w.sport] || .7;
+  return Math.round(h * IF * IF * 100);
+}
+// ---------- daily rings + everyday movement ----------
+const RING = [["kcal", "Move", "kcal", "#fc4c02"], ["ex", "Exercise", "min", "#f5b400"], ["stand", "Stand", "h", "#1fa2ff"], ["steps", "Steps", "", "#2bb673"]];
+const ymd = t => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const ymdMs = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
+const ringGoals = () => ({ kcal: 530, ex: 60, stand: 6, steps: 12000, ...(data.rings || {}) });
+// steps your workouts already account for, so a run isn't counted twice
+const workSteps = w => w.sport === "run" ? (w.km ? w.km * 1300 : mins(w) * 160) : mins(w) * (w.sport === "tennis" ? 90 : 25);
+function dayRings(k) {
+  const d = (data.days || {})[k] || {}, man = d.man || {}, t0 = ymdMs(k), t1 = addDays(t0, 1);
+  const ws = data.workouts.filter(w => w.s >= t0 && w.s < t1); if (data.active && data.active.s >= t0 && data.active.s < t1) ws.push({ ...data.active, e: Date.now() });
+  const steps = man.steps ?? d.steps ?? null, wm = ws.reduce((x, w) => x + mins(w), 0);
+  const free = steps == null ? 0 : Math.max(0, steps - ws.reduce((x, w) => x + workSteps(w), 0));
+  let kcal = man.kcal ?? d.kcal ?? null, est = false;
+  if (kcal == null && (steps != null || ws.length)) { kcal = Math.round(ws.reduce((x, w) => x + (w.kcal || mins(w) * 8), 0) + free * .04); est = true; }
+  return { kcal, est, ex: man.ex ?? (wm || (ws.length || steps != null ? 0 : null)), stand: man.stand ?? null, steps, free };
+}
+function ringsClosed(v, g) { const has = RING.filter(([k]) => v[k] != null); return has.length >= 2 && has.every(([k]) => v[k] >= g[k]); }
+// Everyday movement counts toward fitness: steps outside workouts, past the first 6,000, add 1.5 effort per 1,000 (max 20 a day).
+const moveEffort = k => { const v = dayRings(k); return Math.min(20, Math.round(Math.max(0, v.free - 6000) / 1000 * 1.5)); };
+function dayLoads(list) {
+  const loads = {}; list.forEach(w => { const k = dayStart(w.s); loads[k] = (loads[k] || 0) + effort(w); });
+  for (const k in data.days || {}) { const e = moveEffort(k); if (e) { const t = ymdMs(k); loads[t] = (loads[t] || 0) + e; } }
+  return loads;
+}
+function dayImport(list, src) {
+  data.days ||= {}; let n = 0;
+  for (const x of list) { const d = (data.days[x.d] ||= {}); for (const f of ["steps", "kcal", "rhr", "sleep"]) if (x[f] != null && d[f] !== x[f]) { d[f] = x[f]; n++; } d.src = src; }
+  if (n) { save(data); if (view !== "routes") render(); }
+}
+function ringSvg(v, g, size, sw) {
+  const c = size / 2, arcs = RING.slice(0, 3).map(([k, , , col], i) => {
+    const rr = c - sw / 2 - i * (sw + 2), L = 2 * Math.PI * rr, f = v[k] == null ? 0 : Math.min(1, v[k] / g[k]);
+    return `<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${col}" stroke-opacity=".18" stroke-width="${sw}"/>` +
+      (f ? `<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : "");
+  }).join("");
+  return `<svg viewBox="0 0 ${size} ${size}">${arcs}</svg>`;
+}
+function ringsCard() {
+  const g = ringGoals(), k = ymd(Date.now()), v = dayRings(k), wk = weekStart(Date.now());
+  const fmt = (key, x) => key === "steps" ? Math.round(x).toLocaleString("en") : Math.round(x * (key === "stand" ? 1 : 1));
+  const rows = RING.map(([key, name, unit, col]) => `<div><i style="background:${col}"></i>${v[key] == null ? `${name} <span class="add">tap to add</span>`
+    : `<b>${fmt(key, v[key])}</b>/ ${fmt(key, g[key])}${unit ? " " + unit : " steps"}${key === "kcal" && v.est ? " <em>est.</em>" : ""}`}</div>`).join("");
+  let streak = 0; for (let d = ringsClosed(v, g) ? dayStart(Date.now()) : addDays(dayStart(Date.now()), -1); ringsClosed(dayRings(ymd(d)), g); d = addDays(d, -1)) streak++;
+  const week = ["S", "M", "T", "W", "T", "F", "S"].map((l, i) => { const d = addDays(wk, i); return `<div class="${d === dayStart(Date.now()) ? "today" : ""}">${d > Date.now() ? ringSvg({}, g, 34, 4) : ringSvg(dayRings(ymd(d)), g, 34, 4)}${l}</div>`; }).join("");
+  return `<section class="card"><div class="row-head"><span class="label">Today's rings</span><span>${moveEffort(k) ? "+" + moveEffort(k) + " effort from steps" : ""}</span></div>
+    <div class="rings" onclick="askRings()" style="margin-top:12px">${ringSvg(v, g, 116, 13)}<div class="rrows">${rows}</div></div>
+    <div class="rweek">${week}</div>
+    <div class="rstreak">${streak ? `<b>${streak} day${streak === 1 ? "" : "s"}</b> in a row with every ring closed` : "Close every ring to start a streak"}</div></section>`;
+}
+function askRings() {
+  const g = ringGoals(), k = ymd(Date.now()), d = (data.days || {})[k] || {}, man = d.man || {}, v = dayRings(k);
+  const inp = (id, val, ph) => `<input id="${id}" type="number" inputmode="numeric" min="0" value="${val ?? ""}" placeholder="${ph ?? ""}">`;
+  openSheet(`<h2>Your rings</h2>
+    <p>Steps come from your watch. Exercise is your logged workouts. Move is estimated from workouts and steps${window.Android && Android.hcOn && Android.hcOn() ? "" : " (Samsung watches share the real number)"}. Huawei doesn't share Move or Stand, so type them from Huawei Health if you want them exact.</p>
+    <h3>Today</h3><div class="rform">${RING.map(([key, name, unit]) => `<label>${name}${unit ? " (" + unit + ")" : ""}${inp("m_" + key, man[key], v[key] != null ? Math.round(v[key]) : "")}</label>`).join("")}</div>
+    <h3>Daily goals</h3><div class="rform">${RING.map(([key, name]) => `<label>${name}${inp("g_" + key, g[key])}</label>`).join("")}</div>
+    <button class="btn go" onclick="saveRings()">Save</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
+function saveRings() {
+  const k = ymd(Date.now()); data.days ||= {}; const d = (data.days[k] ||= {}); d.man = {}; data.rings = {};
+  for (const [key] of RING) {
+    const m = parseFloat(document.getElementById("m_" + key).value), g = parseFloat(document.getElementById("g_" + key).value);
+    if (m >= 0) d.man[key] = m; if (g > 0) data.rings[key] = g;
+  }
+  save(data); closeSheet(); toast("Rings saved"); render();
+}
+
+// ---------- plan your week ----------
+const planFor = t => (data.plan || [])[(new Date(t).getDay() + 6) % 7] || null;
+function askPlan() {
+  R.plan = (data.plan || []).slice(0, 7); while (R.plan.length < 7) R.plan.push(null);
+  drawPlan();
+}
+function drawPlan() {
+  const opts = [[null, "Rest"], ...Object.keys(SP).map(k => [k, ""])];
+  openSheet(`<h2>Plan your week</h2><p>Planned days show as outlines and fill in when you train.</p>
+    ${[["Sun", 6], ["Mon", 0], ["Tue", 1], ["Wed", 2], ["Thu", 3], ["Fri", 4], ["Sat", 5]].map(([n, i]) => `<div class="prow"><span>${n}</span>${opts.map(([k, t]) =>
+      `<button class="${R.plan[i] === k ? "on" : ""}" onclick="R.plan[${i}]=${k ? `'${k}'` : null};drawPlan()" aria-label="${k ? SP[k].name : "Rest"}">${k ? icon(k, R.plan[i] === k ? "#fff" : "#fc4c02") : t}</button>`).join("")}</div>`).join("")}
+    <div class="field"><input id="ptime" type="time" value="${data.planTime ?? "17:00"}"><span>reminder</span></div>
+    <button class="btn go" onclick="savePlan(true)">Save with reminder</button>
+    <button class="btn ghost" onclick="savePlan(false)">Save without reminder</button>`);
+}
+function savePlan(remind) {
+  data.plan = R.plan; data.planTime = remind ? document.getElementById("ptime").value || "17:00" : "";
+  save(data); closeSheet(); render();
+  if (remind && window.Android && Android.askNotify) Android.askNotify();
+  toast(remind ? `Plan saved. Reminder at ${data.planTime} on planned days` : "Plan saved");
+}
+
+// ---------- run mode: GPS + voice (native, so it works with the screen off) ----------
+function gpsStart(route) {
+  if (!window.Android || !Android.runStart) return toast("Run mode works in the Training Log app");
+  if (!data.active) { data.active = { s: Date.now(), sport: "run" }; save(data); }
+  else if (data.active.sport !== "run") return toast("Finish your " + SP[data.active.sport].name.toLowerCase() + " first");
+  R.follow = route || null;
+  Android.runStart(data.active.s, route ? JSON.stringify(route) : "");
+}
+function runStarted() { data.active.gps = true; save(data); closeSheet(); view = "log"; render(); scrollTo(0, 0); toast(R.follow ? "Following the route. Km splits will be spoken" : "GPS on. Km splits will be spoken"); }
+function runFail(msg) { toast(msg); }
+function gpsNow() { try { return window.Android && Android.runState ? JSON.parse(Android.runState()) : null; } catch (e) { return null; } }
+function gpsLine(a) {
+  if (a.sport !== "run" || !window.Android || !Android.runState) return "";
+  const g = gpsNow();
+  if (a.gps && g && g.on) return `<div class="gps" id="gps">${gpsText(g, a)}</div>`;
+  return `<button class="btn gpsbtn" onclick="gpsStart()">Track with GPS + voice</button>`;
+}
+function gpsText(g, a) {
+  const km = g.m / 1000, p = km > .05 ? (Date.now() - a.s) / 6e4 / km : 0;
+  return g.gps ? `<span><b>${km.toFixed(2)}</b> km</span><span><b>${p ? fmtPace(p).replace(" /km", "") : "–"}</b> /km</span>${g.off ? "<span>Off route</span>" : ""}` : "<span>Finding GPS…</span>";
+}
+function gpsStop() { if (data.active && data.active.gps && window.Android && Android.runStop) try { return Android.runStop() / 1000; } catch (e) {} return 0; }
+// a few points every ~25 m is plenty to tell when you've left the route
+function thinRoute(line) { const out = [line[0]]; for (const p of line) if (hav(out[out.length - 1], p) > .025) out.push(p); return out.map(p => [+p[0].toFixed(5), +p[1].toFixed(5)]); }
+
+// ---------- weekly recap image ----------
+async function recap() {
+  const now = Date.now(), wk = weekStart(now), ALL = data.workouts, list = ALL.filter(w => w.s >= wk);
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  const font = (w, sz, cond) => `${w} ${sz}px ${cond ? '"Roboto Condensed","Arial Narrow",sans-serif' : "Roboto,system-ui,sans-serif"}`;
+  const img = svg => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null);
+    i.src = "data:image/svg+xml," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ')); });
+  const icons = {}; for (const k of Object.keys(SP)) icons[k] = await img(icon(k, "#fff"));
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1a1210"); bg.addColorStop(.5, "#0f1319"); bg.addColorStop(1, "#0f1319"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W * .8, 260, 0, W * .8, 260, 700); glow.addColorStop(0, "rgba(252,76,2,.45)"); glow.addColorStop(1, "rgba(252,76,2,0)"); x.fillStyle = glow; x.fillRect(0, 0, W, H);
+  const range = new Date(wk).toLocaleDateString("en", { month: "short", day: "numeric" }) + " – " + new Date(addDays(wk, 6)).toLocaleDateString("en", { month: "short", day: "numeric" });
+  x.fillStyle = "#fff"; x.font = font(700, 54, 1); x.fillText("Training Log", 90, 170); x.fillStyle = "#fc4c02"; x.fillText(".", 90 + x.measureText("Training Log").width, 170);
+  x.fillStyle = "#8a93a3"; x.font = font(500, 40); x.fillText("My week · " + range, 90, 230);
+  const streak = weeklyStreak(ALL); x.fillStyle = "#fc4c02"; x.font = font(700, 360, 1); x.fillText(String(streak), 70, 600);
+  const sw = x.measureText(String(streak)).width; x.fillStyle = "#fff"; x.font = font(700, 70, 1); x.fillText("week" + (streak === 1 ? "" : "s"), 110 + sw, 500); x.fillText("streak", 110 + sw, 580);
+  // the week, day by day
+  const tw = (W - 180 - 6 * 18) / 7;
+  ["S", "M", "T", "W", "T", "F", "S"].forEach((l, i) => {
+    const d = addDays(wk, i), dl = ALL.filter(w => dayStart(w.s) === d), top = dl.sort((a, b) => mins(b) - mins(a))[0], px = 90 + i * (tw + 18), py = 700;
+    x.beginPath(); x.roundRect(px, py, tw, 190, 22); if (top) { x.fillStyle = "#fc4c02"; x.fill(); } else if (planFor(d) && d >= dayStart(now)) { x.setLineDash([14, 10]); x.strokeStyle = "#fc4c02"; x.lineWidth = 5; x.stroke(); x.setLineDash([]); } else { x.fillStyle = "#232a35"; x.fill(); }
+    if (top && icons[top.sport]) x.drawImage(icons[top.sport], px + tw / 2 - 40, py + 55, 80, 80);
+    x.fillStyle = d === dayStart(now) ? "#fff" : "#8a93a3"; x.font = font(700, 36); x.textAlign = "center"; x.fillText(l, px + tw / 2, py + 250); x.textAlign = "left";
+  });
+  // numbers
+  const goal = data.goal || 3, ms = list.reduce((a, w) => a + mins(w), 0), km = list.filter(w => w.sport === "run").reduce((a, w) => a + (w.km || 0), 0);
+  const ld = dayLoads(list), ef = Object.keys(ld).filter(t => +t >= wk).reduce((a, t) => a + ld[t], 0);
+  const g = ringGoals(); let closed = 0, steps = 0; for (let i = 0; i < 7; i++) { const d = addDays(wk, i); if (d > now) break; const v = dayRings(ymd(d)); if (ringsClosed(v, g)) closed++; steps += v.steps || 0; }
+  const stats = [["Sessions", `${list.length}/${goal}`], ["Time", fmtDur(ms * 6e4)], km ? ["Run", km.toFixed(1) + " km"] : ["Effort", String(Math.round(ef))], steps ? ["Steps", steps >= 1e4 ? Math.round(steps / 1e3) + "k" : String(steps)] : ["Effort", String(Math.round(ef))]];
+  stats.forEach(([l, v], i) => { const px = 90 + (i % 2) * 460, py = 1100 + Math.floor(i / 2) * 230;
+    x.fillStyle = "#8a93a3"; x.font = font(600, 38); x.fillText(l, px, py); x.fillStyle = "#fff"; x.font = font(700, 120, 1); x.fillText(v, px, py + 120); });
+  // highlight
+  const best = list.filter(w => w.km).sort((a, b) => b.km - a.km)[0] || list.slice().sort((a, b) => mins(b) - mins(a))[0];
+  x.fillStyle = "#181d26"; x.beginPath(); x.roundRect(90, 1580, W - 180, closed ? 150 : 120, 28); x.fill();
+  x.fillStyle = "#fff"; x.font = font(600, 40);
+  x.fillText(best ? `Best: ${SP[best.sport].name.toLowerCase()} ${best.km ? best.km.toFixed(1) + " km" : fmtDur(best.e - best.s)}` : "Rest week. Back at it soon.", 130, 1652);
+  if (closed) { x.fillStyle = "#2bb673"; x.font = font(600, 32); x.fillText(`Rings closed ${closed} of 7 days`, 130, 1700); }
+  x.fillStyle = "#5e6778"; x.font = font(500, 30); x.fillText("Tracked with Training Log", 90, 1850);
+  const url = cv.toDataURL("image/png"); R.recap = url;
+  openSheet(`<h2>Your week</h2><img class="recap-img" src="${url}" alt="Week recap"><button class="btn go" onclick="shareRecap()">Share</button><button class="btn ghost" onclick="closeSheet()">Close</button>`);
+}
+function shareRecap() {
+  const name = "week-" + ymd(weekStart(Date.now())) + ".png";
+  if (window.Android && Android.shareImage) return Android.shareImage(R.recap, name);
+  const a = document.createElement("a"); a.href = R.recap; a.download = name; a.click();
+}
+
+// Fitness = 42-day rolling average of daily effort, fatigue = 7-day, form = yesterday's fitness minus fatigue.
+function fitnessSeries(list) {
+  if (!list.length) return [];
+  const loads = dayLoads(list);
+  const out = []; let ctl = 0, atl = 0;
+  for (let d = Math.min(...Object.keys(loads).map(Number)), end = dayStart(Date.now()); d <= end; d = addDays(d, 1)) {
+    const form = ctl - atl, l = loads[d] || 0;
+    ctl += (l - ctl) / 42; atl += (l - atl) / 7;
+    out.push({ d, ctl, atl, form });
+  }
+  return out;
+}
+const ZONES = [
+  [20, "Losing fitness", "You're well rested but fitness is slipping. Time for a proper session."],
+  [5, "Fresh", "Rested and ready. A good day to go hard or race."],
+  [-10, "Maintaining", "Steady. Add a session or push harder to build fitness."],
+  [-30, "Building", "The sweet spot. This is where you get fitter."],
+  [-Infinity, "Overreaching", "A lot of load lately. Take an easy day or two."],
+];
+function fitChart(S) {
+  const pts = S.slice(-90), n = pts.length; if (n < 2) return "";
+  const max = Math.max(10, ...pts.map(p => Math.max(p.ctl, p.atl))) * 1.1, H = 90;
+  const x = i => (i / (n - 1)) * 300, y = v => H - (v / max) * H;
+  const line = k => pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
+  const fmax = Math.max(10, ...pts.map(p => Math.abs(p.form))), fy = 116, fh = 12;
+  const bars = pts.map((p, i) => { const h = Math.max(.6, Math.abs(p.form) / fmax * fh);
+    return `<rect x="${(x(i) - 1).toFixed(1)}" y="${(p.form >= 0 ? fy - h : fy).toFixed(1)}" width="2" height="${h.toFixed(1)}" rx="1" fill="${p.form >= 0 ? "var(--done)" : "var(--muted)"}"/>`; }).join("");
+  const ticks = [0, Math.round((n - 1) / 2), n - 1].map((i, j) => `<text x="${x(i)}" y="146" text-anchor="${["start", "middle", "end"][j]}">${j === 2 ? "Today" : new Date(pts[i].d).toLocaleDateString("en", { month: "short", day: "numeric" })}</text>`).join("");
+  return `<svg viewBox="0 0 300 150" role="img" aria-label="Fitness and fatigue over the last ${n} days">
+    <path d="${line("ctl")}L300,${H}L0,${H}Z" fill="var(--orange)" opacity=".12"/>
+    <line x1="0" x2="300" y1="${H}" y2="${H}" stroke="var(--line)"/>
+    <path d="${line("atl")}" fill="none" stroke="var(--rest)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="${line("ctl")}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="0" y="${fy - fh - 3}">Form</text><line x1="0" x2="300" y1="${fy}" y2="${fy}" stroke="var(--line)"/>${bars}${ticks}</svg>`;
+}
+const fmtRace = m => { const s = Math.round(m * 60), h = Math.floor(s / 3600); return (h ? h + ":" + pad(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ":" + pad(s % 60); };
+const fmtPace = p => Math.floor(p) + ":" + pad(Math.round((p % 1) * 60)) + " /km";
+function renderProgress() {
+  const now = Date.now(), ALL = data.workouts, a = data.active;
+  const live = a ? `<section class="card live"><div class="label"><span class="pulse"></span>${icon(a.sport, "#fff")} ${SP[a.sport].name} in progress</div>
+    <div class="clock" id="clock">${fmtClock(now - a.s)}</div>${gpsLine(a)}<button class="btn stop" style="margin-top:12px" onclick="askFinish()">Finish</button></section>` : "";
+  if (!ALL.length) {
+    document.getElementById("app").innerHTML = hdr() + live + `<section class="card"><span class="label">Fitness</span><p class="empty">Log a few sessions and your fitness curve shows up here.</p></section>`;
+    return;
+  }
+  // fitness & freshness
+  const S = fitnessSeries(ALL), t = S[S.length - 1], wk = S[Math.max(0, S.length - 8)];
+  const [, zName, zText] = ZONES.find(z => t.form >= z[0]), dFit = Math.round(t.ctl - wk.ctl);
+  // weekly effort vs your range (previous 3 weeks)
+  const thisWk = weekStart(now), LD = dayLoads(ALL), wkLoad = s => Object.keys(LD).filter(t => +t >= s && +t < addDays(s, 7)).reduce((x, t) => x + LD[t], 0);
+  const mv = s => { let n = 0; for (let i = 0; i < 7; i++) n += moveEffort(ymd(addDays(s, i))); return n; }, mvNow = mv(thisWk);
+  const cur = wkLoad(thisWk), avg = [1, 2, 3].reduce((x, i) => x + wkLoad(addDays(thisWk, -7 * i)), 0) / 3, lo = Math.round(avg * .75), hi = Math.round(avg * 1.25);
+  const scale = Math.max(hi * 1.35, cur * 1.08, 1), pct = v => Math.min(100, (v / scale) * 100);
+  const wkMsg = !avg ? "Train for a few weeks to get a personal range." : cur < lo ? `${lo - cur} more to reach your range.` : cur <= hi ? "In your range. Steady progress." : "Above your range. Big week, recover well.";
+  const last8 = Array.from({ length: 8 }, (_, i) => addDays(thisWk, -7 * (7 - i))).map(s => ({ s, v: wkLoad(s) })), m8 = Math.max(1, ...last8.map(w => w.v));
+  // this month vs the same point last month
+  const ms = new Date(); ms.setDate(1); ms.setHours(0, 0, 0, 0); const mStart = ms.getTime();
+  const pms = new Date(ms); pms.setMonth(pms.getMonth() - 1); const pStart = pms.getTime(), pEnd = Math.min(pStart + (now - mStart), mStart);
+  const span = (s, e) => { const l = ALL.filter(w => w.s >= s && w.s < e); return { n: l.length, m: l.reduce((x, w) => x + mins(w), 0), km: l.reduce((x, w) => x + (w.km || 0), 0), ef: l.reduce((x, w) => x + effort(w), 0) }; };
+  const tm = span(mStart, now), lm = span(pStart, pEnd);
+  const diff = (v, p, f) => { const d = v - p; return d ? `<small class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${f(Math.abs(d))}</small>` : `<small>same</small>`; };
+  // run records + race estimates (Riegel: time grows with distance^1.06)
+  const runs = ALL.filter(w => w.sport === "run" && w.km > 0), real = runs.filter(w => w.km >= 3);
+  const longest = runs.reduce((b, w) => !b || w.km > b.km ? w : b, null);
+  const fastest = real.reduce((b, w) => !b || mins(w) / w.km < mins(b) / b.km ? w : b, null);
+  // race estimate: moving time only, recent runs, GPS glitches thrown out, extra slowdown past your longest run
+  const runMin = w => w.mv ? w.mv / 60 : mins(w);
+  const sane = real.filter(w => { const p = runMin(w) / w.km; return p >= 2.9 && p <= 12; });
+  const recentRuns = sane.filter(w => w.s > now - 120 * 864e5), pool = recentRuns.length ? recentRuns : sane;
+  const eq = pool.map(w => ({ w, t: runMin(w) * (5 / w.km) ** 1.06 })).sort((x, y) => x.t - y.t);
+  const best = eq.length > 1 && eq[0].t < eq[1].t * 0.85 ? eq[1] : eq[0];   // one run far faster than the rest is usually bad GPS
+  const t5 = best ? best.t : 0, longRun = Math.max(5, ...pool.filter(w => w.s > now - 90 * 864e5).map(w => w.km), 0);
+  const raceT = d => t5 * (d / 5) ** 1.06 * (d > longRun ? (d / longRun) ** 0.05 : 1);
+  const weeks = {}; ALL.forEach(w => { const k = weekStart(w.s); weeks[k] = (weeks[k] || 0) + mins(w); });
+  const bigWk = Math.max(0, ...Object.values(weeks)), longSess = ALL.reduce((b, w) => !b || mins(w) > mins(b) ? w : b, null);
+  const when = w => new Date(w.s).toLocaleDateString("en", { month: "short", day: "numeric" });
+
+  document.getElementById("app").innerHTML = `${hdr()}${live}
+    <section class="card fit">
+      <div class="row-head"><span class="label">Fitness</span><span>Last ${Math.min(90, S.length)} days</span></div>
+      <div class="hz" style="margin-top:12px"><span class="num">${Math.round(t.ctl)}</span>
+        <span class="cap"><b>fitness</b><span>${dFit > 0 ? "+" + dFit + " this week" : dFit < 0 ? dFit + " this week" : "Same as last week"}</span></span></div>
+      <div class="chart">${fitChart(S)}</div>
+      <div class="legend"><span><i style="background:var(--orange)"></i>Fitness <b>${Math.round(t.ctl)}</b></span>
+        <span><i style="background:var(--rest)"></i>Fatigue <b>${Math.round(t.atl)}</b></span>
+        <span><i style="background:${t.form >= 0 ? "var(--done)" : "var(--muted)"}"></i>Form <b>${t.form > 0 ? "+" : ""}${Math.round(t.form)}</b></span></div>
+      <div class="zone"><b>${zName}</b>${zText}</div>
+    </section>
+    <section class="card">
+      <div class="row-head"><span class="label">Weekly effort</span><span>${avg ? `Your range ${lo}–${hi}` : ""}</span></div>
+      <div class="effort"><span class="num sm">${cur}</span><span class="msg">${wkMsg}</span></div>
+      <div class="rangebar">${avg ? `<span class="band" style="left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%"></span>` : ""}<span class="fill ${avg && cur > hi ? "over" : ""}" style="width:${pct(cur)}%"></span></div>
+      <div class="wk8">${last8.map((w, i) => `<div class="${i === 7 ? "cur" : ""}"><i style="height:${Math.max(4, (w.v / m8) * 48)}px"></i>${i === 7 ? "Now" : new Date(w.s).toLocaleDateString("en", { day: "numeric", month: "numeric" })}</div>`).join("")}</div>
+    </section>
+    <section class="card">
+      <div class="row-head"><span class="label">This month</span><span>vs same point last month</span></div>
+      <div class="cmp">
+        <div><span>Sessions</span><b>${tm.n}</b>${diff(tm.n, lm.n, v => v)}</div>
+        <div><span>Time</span><b>${fmtDur(tm.m * 6e4)}</b>${diff(Math.round(tm.m), Math.round(lm.m), v => fmtDur(v * 6e4))}</div>
+        <div><span>Effort</span><b>${tm.ef}</b>${diff(tm.ef, lm.ef, v => v)}</div>
+        ${runs.length ? `<div><span>Run km</span><b>${tm.km.toFixed(1)}</b>${diff(Math.round(tm.km * 10), Math.round(lm.km * 10), v => (v / 10).toFixed(1))}</div>` : ""}
+      </div>
+    </section>
+    <section class="card">
+      <span class="label">Records</span>
+      <div class="recs">
+        ${longest ? `<div>${icon("run")}<span>Longest run<small>${when(longest)}</small></span><b>${longest.km.toFixed(2)} km</b></div>` : ""}
+        ${fastest ? `<div>${icon("run")}<span>Fastest pace, 3 km+<small>${when(fastest)} · ${fastest.km.toFixed(1)} km</small></span><b>${fmtPace(mins(fastest) / fastest.km)}</b></div>` : ""}
+        ${longSess ? `<div>${icon(longSess.sport)}<span>Longest session<small>${SP[longSess.sport].name} · ${when(longSess)}</small></span><b>${fmtDur(longSess.e - longSess.s)}</b></div>` : ""}
+        <div>${FLAME}<span>Biggest week<small>All sports</small></span><b>${fmtDur(bigWk * 6e4)}</b></div>
+      </div>
+    </section>
+    ${t5 ? `<section class="card">
+      <div class="row-head"><span class="label">Race estimates</span><span>${best ? `From your ${best.w.km} km on ${when(best.w)}` : ""}</span></div>
+      <div class="cmp">${[["5K", 5], ["10K", 10], ["Half", 21.0975], ["Marathon", 42.195]].map(([n, d]) => `<div><span>${n}</span><b>${fmtRace(raceT(d))}</b><small>${fmtPace(raceT(d) / d)}</small></div>`).join("")}</div>
+      <p class="note" style="margin:10px 0 0">Uses moving time from your last 4 months of runs. Distances past your longest recent run (${Math.round(longRun * 10) / 10} km) get extra time for endurance. Easy runs aren't all-out, so on race day you may beat these.</p>
+    </section>` : ""}
+    <p class="note">Effort uses your watch's training load when it has one. Otherwise it's estimated from heart rate, or from the sport and duration. Everyday movement counts too: steps outside workouts, past the first 6,000 a day, add up to 20 effort a day${mvNow ? ` (${mvNow} so far this week)` : ""}.</p>
+    ${a ? "" : `<button class="btn go fab" onclick="askSport()">Start activity</button>`}`;
+}
+
+// ---------- routes: running loops from your door ----------
+// Loops come from the free OpenStreetMap foot router: 3 waypoints on a circle through the start,
+// resized until the route hits the distance, ranked by how little it doubles back.
+const ROUTER = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/";
+let R = { km: 5, start: null, opts: [], pick: 0, busy: false, viewing: null, fitted: null }, rmap = null, rlayer = null, rpin = null;
+function loadLeaflet() {
+  return window.L ? Promise.resolve() : new Promise((ok, no) => {
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
+    const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+}
+const rad = d => d * Math.PI / 180;
+const shift = ([la, lo], km, deg) => [la + km / 111.32 * Math.cos(rad(deg)), lo + km / (111.32 * Math.cos(rad(la))) * Math.sin(rad(deg))];
+const hav = (a, b) => { const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+async function footRoute(pts) {
+  const r = await fetch(ROUTER + pts.map(p => p[1].toFixed(5) + "," + p[0].toFixed(5)).join(";") + "?overview=full&geometries=geojson&continue_straight=true");
+  const j = await r.json(); if (j.code !== "Ok") throw new Error(j.code);
+  return { km: j.routes[0].distance / 1000, line: j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]) };
+}
+function doubledBack(line) {   // share of the distance run twice
+  const seen = new Set(); let tot = 0, rep = 0;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], d = hav(a, b), k = Math.round((a[0] + b[0]) * 5e3) + "," + Math.round((a[1] + b[1]) * 5e3);
+    tot += d; if (seen.has(k)) rep += d; else seen.add(k);
+  }
+  return tot ? rep / tot : 0;
+}
+async function makeLoop(start, km, bearing) {
+  let scale = .75, best = null;   // streets wind, so start with a smaller circle
+  for (let i = 0; i < 4; i++) {
+    const r = km / (2 * Math.PI) * scale, c = shift(start, r, bearing);
+    const got = await footRoute([start, ...[1, 2, 3].map(j => shift(c, r, bearing + 180 + j * 90)), start]);
+    if (!best || Math.abs(got.km - km) < Math.abs(best.km - km)) best = got;
+    if (Math.abs(got.km - km) / km < .06) break;
+    scale *= km / got.km;
+  }
+  best.rep = doubledBack(best.line); return best;
+}
+async function generate() {
+  if (!R.start) return toast("Set a start point first");
+  R.busy = true; R.opts = []; R.viewing = null; drawRoutes();
+  const b0 = Math.random() * 360, km = R.km;
+  for (const b of [b0, b0 + 120, b0 + 240]) { try { R.opts.push(await makeLoop(R.start, km, b % 360)); } catch (e) {} }
+  R.opts.sort((x, y) => (x.rep + Math.abs(x.km - km) / km) - (y.rep + Math.abs(y.km - km) / km));
+  R.pick = 0; R.busy = false;
+  if (!R.opts.length) toast("Couldn't reach the route finder. Check your internet.");
+  drawRoutes();
+}
+const curRoute = () => R.viewing || R.opts[R.pick];
+function runPace() { const r = data.workouts.filter(w => w.sport === "run" && w.km >= 3); return r.length ? r.reduce((x, w) => x + mins(w), 0) / r.reduce((x, w) => x + w.km, 0) : 6; }
+function alongLine(line, n) {   // n points spread evenly by distance, for the Maps link
+  const cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + hav(line[i - 1], line[i]));
+  const out = []; let j = 0;
+  for (let k = 1; k <= n; k++) { const want = cum[cum.length - 1] * k / (n + 1); while (cum[j] < want) j++; out.push(line[j]); }
+  return out;
+}
+function openMaps() {
+  const c = curRoute(), s = c.line[0], f = p => p[0].toFixed(5) + "," + p[1].toFixed(5);
+  const url = `https://www.google.com/maps/dir/?api=1&origin=${f(s)}&destination=${f(s)}&waypoints=${alongLine(c.line, 7).map(f).join("%7C")}&travelmode=walking`;
+  window.Android ? Android.open(url) : window.open(url);
+}
+function gpx() {
+  const c = curRoute(), name = c.km.toFixed(1) + " km loop";
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Training Log" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${name}</name><trkseg>` +
+    c.line.map(p => `<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join("") + "</trkseg></trk></gpx>";
+  const file = "run-loop-" + c.km.toFixed(1) + "km-" + new Date().toISOString().slice(0, 10) + ".gpx";
+  if (window.Android && Android.saveFile) return Android.saveFile(xml, file, "application/gpx+xml");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" })); a.download = file; a.click();
+}
+function saveRoute() {
+  const c = curRoute(); if (c.id) return;
+  const step = Math.max(1, Math.ceil(c.line.length / 400));
+  const r = { id: Date.now(), km: Math.round(c.km * 100) / 100, rep: c.rep, line: c.line.filter((_, i) => i % step === 0 || i === c.line.length - 1).map(p => [+p[0].toFixed(5), +p[1].toFixed(5)]) };
+  (data.routes ||= []).unshift(r); save(data); R.viewing = r; R.fitted = r; toast("Route saved"); drawRoutes();
+}
+function delRoute(id) { if (!confirm("Delete this saved route?")) return; data.routes = data.routes.filter(r => r.id !== id); save(data); if (R.viewing && R.viewing.id === id) R.viewing = null; drawRoutes(); }
+function showRoute(id) { R.viewing = data.routes.find(r => r.id === id); scrollTo(0, 0); drawRoutes(); }
+function setStart(p) { R.start = p; R.opts = []; R.viewing = null; if (rmap) rmap.setView(p, 14); drawRoutes(); }
+function setHome() { data.home = R.start; save(data); toast("Saved as home"); drawRoutes(); }
+function locateMe() {
+  if (window.Android && Android.locate) return Android.locate();
+  if (!navigator.geolocation) return locFail();
+  toast("Finding you…"); navigator.geolocation.getCurrentPosition(p => gotLoc(p.coords.latitude, p.coords.longitude), () => locFail(), { enableHighAccuracy: true, timeout: 15000 });
+}
+function gotLoc(la, lo) { setStart([la, lo]); }
+function locFail(why) {
+  toast(why === "off" ? "Location is off. Turn it on, or long-press the map" : why === "denied" ? "No location access. Long-press the map instead" : "Couldn't find you. Long-press the map instead");
+}
+async function renderRoutes() {
+  if (rmap) { rmap.remove(); rmap = null; } R.fitted = null; rlayer = rpin = null;
+  R.start ||= data.home || null;
+  document.getElementById("app").innerHTML = `${hdr()}
+    <div class="rmapwrap"><div id="rmap"></div>
+      <button class="locate" onclick="locateMe()" aria-label="Start from my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div id="rpanel"></div>`;
+  drawRoutes();
+  try { await loadLeaflet(); } catch (e) { document.getElementById("rmap").innerHTML = `<p class="empty" style="padding:20px">The map couldn't load. Check your internet.</p>`; return; }
+  const el = document.getElementById("rmap"); if (!el || view !== "routes") return;
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  rmap = L.map(el, { zoomControl: false }).setView(R.start || [25, 40], R.start ? 14 : 3);
+  const esri = p => `https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/{z}/{y}/{x}`;
+  if (dark) {
+    L.tileLayer(esri("Canvas/World_Dark_Gray_Base"), { maxZoom: 19, maxNativeZoom: 16, attribution: "Tiles © Esri" }).addTo(rmap);
+    L.tileLayer(esri("Canvas/World_Dark_Gray_Reference"), { maxZoom: 19, maxNativeZoom: 16 }).addTo(rmap);
+  } else L.tileLayer(esri("World_Street_Map"), { maxZoom: 19, attribution: "Tiles © Esri" }).addTo(rmap);
+  rmap.on("contextmenu", e => setStart([e.latlng.lat, e.latlng.lng]));
+  drawRoutes();
+  if (!R.start) locateMe();
+}
+function drawRoutes() {
+  const p = document.getElementById("rpanel"); if (!p) return;
+  const c = curRoute(), pace = runPace(), home = data.home && R.start && hav(data.home, R.start) < .03;
+  if (rmap) {
+    rlayer && rlayer.remove(); rpin && rpin.remove(); rlayer = rpin = null;
+    if (c) { rlayer = L.polyline(c.line, { color: "#fc4c02", weight: 5, opacity: .92, lineJoin: "round" }).addTo(rmap); if (R.fitted !== c) { rmap.fitBounds(rlayer.getBounds(), { padding: [28, 28] }); R.fitted = c; } }
+    const at = c ? c.line[0] : R.start;
+    if (at) rpin = L.circleMarker(at, { radius: 8, color: "#fff", weight: 3, fillColor: "#fc4c02", fillOpacity: 1 }).addTo(rmap);
+  }
+  const saved = data.routes || [];
+  p.innerHTML = R.viewing ? `
+    <div class="rhead"><button class="back" onclick="R.viewing=null;R.fitted=null;drawRoutes()" aria-label="Back">‹</button><span class="t"><b>Saved loop · ${R.viewing.km.toFixed(1)} km</b>About ${fmtDur(R.viewing.km * pace * 6e4)} at your pace</span></div>`
+  : `<div class="rhead"><span class="t"><b>Start: ${!R.start ? "not set" : home ? "home" : "pinned spot"}</b>Long-press the map to move it</span>
+      ${R.start && !home ? `<button onclick="setHome()">Save as home</button>` : data.home && !home ? `<button onclick="setStart(data.home)">Go home</button>` : ""}</div>
+    <div class="seg kms">${[3, 5, 7, 10, 15, 21].map(k => `<button class="${R.km === k ? "on" : ""}" onclick="R.km=${k};drawRoutes()">${k} km</button>`).join("")}</div>
+    <button class="btn go" onclick="generate()" ${R.busy || !R.start ? "disabled" : ""}>${R.busy ? "Finding loops…" : R.opts.length ? "Try 3 new loops" : `Make ${R.km} km loops`}</button>
+    ${R.opts.length ? `<div class="ropts">${R.opts.map((o, i) => `<button class="${i === R.pick ? "on" : ""}" onclick="R.pick=${i};drawRoutes()">
+      <b>${o.km.toFixed(1)} km</b><span>${fmtDur(o.km * pace * 6e4)}</span><small>${o.rep < .05 ? "Clean loop" : Math.round(o.rep * 100) + "% doubles back"}</small></button>`).join("")}</div>` : ""}`;
+  p.innerHTML += c ? `<div class="racts">${window.Android && Android.runStart ? `<button class="btn go" onclick="gpsStart(thinRoute(curRoute().line))">Run this route with voice</button>` : ""}<button class="btn ${window.Android && Android.runStart ? "ghost" : "go"}" onclick="openMaps()">Open in Google Maps</button>
+      <div class="two"><button class="btn ghost" onclick="saveRoute()" ${c.id ? "disabled" : ""}>${c.id ? "Saved" : "Save route"}</button><button class="btn ghost" onclick="gpx()">Download GPX</button></div></div>` : "";
+  if (saved.length) p.innerHTML += `<section class="card feed"><span class="label" style="display:block;margin-bottom:4px">Saved routes</span>${saved.map(r => `
+      <div class="act"><span class="ic">${icon("run")}</span><span class="t" onclick="showRoute(${r.id})"><b>${r.km.toFixed(1)} km loop</b><small>Saved ${new Date(r.id).toLocaleDateString("en", { month: "short", day: "numeric" })} · about ${fmtDur(r.km * pace * 6e4)}</small></span>
+      <button aria-label="Delete" onclick="delRoute(${r.id})">×</button></div>`).join("")}</section>`;
+  p.innerHTML += `<p class="note">Routes come from OpenStreetMap walking paths. Check them before you go, especially at night.</p>`;
+}
+
 function openSheet(html) { document.getElementById("sheet").innerHTML = '<div class="grab"></div>' + html; document.getElementById("sheetWrap").className = "open"; }
 function closeSheet() { document.getElementById("sheetWrap").className = ""; }
 function del(i) {
@@ -430,7 +962,7 @@ function importData(inp) {
 }
 let tt; function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
 
-// ---------- Huawei Health sync (app only: Huawei Health → intervals.icu → here) ----------
+// ---------- watch sync (app only): Huawei Health → intervals.icu → here, or Samsung Health → Health Connect → here ----------
 const SYNC_SPORT = {
   Run: "run", TrailRun: "run", VirtualRun: "run",
   WeightTraining: "gym", Workout: "gym", Crossfit: "gym", HighIntensityIntervalTraining: "gym",
@@ -438,10 +970,26 @@ const SYNC_SPORT = {
 };
 function ago(t) { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; }
 function syncPanel() {
-  if (!Android.connected()) return `<section class="card sync"><span class="t"><b>Huawei Health</b>Bring in workouts from your watch</span><button class="go" onclick="askKey()">Connect</button></section>`;
-  const t = Android.lastSync();
-  return `<section class="card sync"><span class="t"><b>Huawei Health</b>${t ? "Synced " + ago(t) : "Not synced yet"}</span>
-    <button onclick="Android.sync()">Sync</button><button aria-label="Disconnect" onclick="if(confirm('Disconnect Huawei Health?'))Android.disconnect()">×</button></section>`;
+  const hu = Android.connected(), hc = Android.hcOn ? Android.hcOn() : false, card = (name, t, sync, off) => `<section class="card sync"><span class="t"><b>${name}</b>${t ? "Synced " + ago(t) : "Not synced yet"}</span>
+    <button onclick="${sync}">Sync</button><button aria-label="Disconnect" onclick="if(confirm('Disconnect ${name}?'))${off}">×</button></section>`;
+  if (!hu && !hc) return `<section class="card sync"><span class="t"><b>Connect your watch</b>Bring in workouts automatically</span><button class="go" onclick="pickWatch()">Connect</button></section>`;
+  const need = hc && Android.hcStepsOk && !Android.hcStepsOk() ? `<section class="card sync"><span class="t"><b>Steps for your rings</b>Allow Steps and Active calories</span><button class="go" onclick="Android.hcConnect()">Allow</button></section>` : "";
+  return need + (hu ? card("Huawei Health", Android.lastSync(), "Android.sync()", "Android.disconnect()") : "") + (hc ? card("Samsung Health", Android.hcLastSync(), "Android.hcSync()", "Android.hcDisconnect()") : "");
+}
+function pickWatch() {
+  openSheet(`<h2>Which watch?</h2>
+    <button class="btn go" onclick="askKey()">Huawei</button>
+    <button class="btn go" onclick="askHC()">Samsung, or another watch</button>
+    <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
+function askHC() {
+  if (!Android.hcAvailable || !Android.hcAvailable()) return openSheet(`<h2>Connect Samsung Health</h2><p>This needs Android 14 or newer. Update your phone, then try again.</p><button class="btn ghost" onclick="closeSheet()">OK</button>`);
+  openSheet(`<h2>Connect Samsung Health</h2><p>Your workouts come straight from your phone through Health Connect. No account needed.</p>
+    <ol><li>In Samsung Health, open <b>⋮</b>, then <b>Settings</b>, then <b>Health Connect</b>, and turn on sharing for <b>Exercise</b>, <b>Heart rate</b>, <b>Steps</b> and <b>Active calories</b></li>
+    <li>Tap <b>Allow access</b> below and allow everything</li></ol>
+    <p>Other watches work the same way if their app shares with Health Connect.</p>
+    <button class="btn go" onclick="Android.hcConnect()">Allow access</button>
+    <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
 }
 function askKey() {
   openSheet(`<h2>Connect Huawei Health</h2><p>Your workouts reach this app through intervals.icu, a free training site.</p>
@@ -460,12 +1008,13 @@ function syncImport(acts, loud) {
     if (!sport) { other[a.type] = (other[a.type] || 0) + 1; continue; }
     if (skip.has(a.id)) continue;
     const s = Date.parse(a.start), e = s + a.elapsed * 1e3, extra = {};
-    if (a.hr) extra.hr = a.hr; if (a.kcal) extra.kcal = Math.round(a.kcal);
+    if (a.hr) extra.hr = a.hr; if (a.kcal) extra.kcal = Math.round(a.kcal); if (a.load) extra.load = Math.round(a.load);
     if (sport === "run" && a.m > 0) extra.km = Math.round(a.m / 10) / 100;
+    if (sport === "run" && a.mv > 0) extra.mv = a.mv;
     let w = data.workouts.find(x => x.sid === a.id);
     if (w) { Object.assign(w, extra); continue; }
     // same session you already logged with the sticker: add the watch's numbers to it instead of a duplicate
-    w = data.workouts.find(x => !x.sid && x.sport === sport && x.s < e + 6e5 && x.e > s - 6e5);
+    w = data.workouts.find(x => (!x.sid || x.sid.startsWith("hc:") !== String(a.id).startsWith("hc:")) && x.sport === sport && x.s < e + 6e5 && x.e > s - 6e5);
     if (w) { w.sid = a.id; for (const k in extra) if (w[k] == null) w[k] = extra[k]; merged++; continue; }
     data.workouts.push({ s, e, sport, sid: a.id, ...extra }); added++;
   }
@@ -480,7 +1029,8 @@ const q = new URLSearchParams(location.search);
 render();
 if (q.has("tap")) { history.replaceState(null, "", location.pathname); handleTap(); }
 else if (closeStale()) { toast("Last session auto-ended at 3h"); render(); }
-setInterval(() => { const c = document.getElementById("clock"); if (c && data.active) c.textContent = fmtClock(Date.now() - data.active.s); }, 1000);
+setInterval(() => { const c = document.getElementById("clock"); if (c && data.active) c.textContent = fmtClock(Date.now() - data.active.s);
+  const g = document.getElementById("gps"), st = g && data.active && gpsNow(); if (st && st.on) g.innerHTML = gpsText(st, data.active); }, 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { data = load(); render(); } });
 </script>
 </body>
