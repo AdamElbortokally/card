@@ -1,6 +1,6 @@
 {
- "versionCode": 8,
- "versionName": "1.8",
+ "versionCode": 9,
+ "versionName": "1.9",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "Weeks now run Sunday to Saturday: week strip, calendar, rings, streak, plan and recap."
+ "notes": "Race estimates use moving time and recent runs"
 }
