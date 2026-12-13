@@ -608,6 +608,20 @@ function drawPlan() {
     <button class="btn go" onclick="savePlan(true)">Save with reminder</button>
     <button class="btn ghost" onclick="savePlan(false)">Save without reminder</button>`);
 }
+function askRace(km) {
+  const r = data.race || { km: 5, min: 0 }; R.rkm = km || R.rkm || r.km; const m = Math.floor(r.min), sec = Math.round((r.min - m) * 60);
+  openSheet(`<h2>Your race time</h2><p>Your best recent race or all-out time trial. Estimates start from this, since training runs aren't all-out.</p>
+    <div class="seg kms">${[[5, "5K"], [10, "10K"], [21.0975, "Half"]].map(([k, n]) => `<button class="${R.rkm === k ? "on" : ""}" onclick="askRace(${k})">${n}</button>`).join("")}</div>
+    <div class="field"><input id="rmin" type="number" inputmode="numeric" min="0" placeholder="min" value="${r.min ? m : ""}"><span>min</span></div>
+    <div class="field"><input id="rsec" type="number" inputmode="numeric" min="0" max="59" placeholder="sec" value="${r.min ? sec : ""}"><span>sec</span></div>
+    <button class="btn go" onclick="saveRace()">Save</button>
+    ${data.race ? `<button class="btn ghost" onclick="delete data.race;save(data);closeSheet();render()">Remove</button>` : `<button class="btn ghost" onclick="closeSheet()">Cancel</button>`}`);
+}
+function saveRace() {
+  const min = (+document.getElementById("rmin").value || 0) + (+document.getElementById("rsec").value || 0) / 60, km = R.rkm || 5; R.rkm = null;
+  if (min < km * 2.5 || min > km * 15) return toast("That time doesn't look right");
+  data.race = { km, min, s: Date.now() }; save(data); closeSheet(); render(); toast("Race time saved");
+}
 function savePlan(remind) {
   data.plan = R.plan; data.planTime = remind ? document.getElementById("ptime").value || "17:00" : "";
   save(data); closeSheet(); render();
@@ -753,12 +767,18 @@ function renderProgress() {
   const fastest = real.reduce((b, w) => !b || mins(w) / w.km < mins(b) / b.km ? w : b, null);
   // race estimate: moving time, recent runs, no GPS glitches or stop-start interval sessions, fade past your longest run
   const runMin = w => w.mv ? w.mv / 60 : mins(w), RK = 1.07;
-  const sane = real.filter(w => { const p = runMin(w) / w.km; return p >= 3.3 && p <= 12 && mins(w) <= runMin(w) * 1.3; });
+  // watch runs only when you have them: a sticker-only run's time includes everything between taps, and phone GPS can drop distance
+  const watched = real.filter(w => w.mv), src = watched.length ? watched : real;
+  // el = the watch's own elapsed time; much longer than moving time means intervals or lots of stopping, not a steady effort
+  const sane = src.filter(w => { const p = runMin(w) / w.km; return p >= 3.3 && p <= 12 && !(w.el && w.el / 60 > runMin(w) * 1.3); });
   const recentRuns = sane.filter(w => w.s > now - 120 * 864e5), pool = recentRuns.length ? recentRuns : sane;
   const eq = pool.map(w => ({ w, t: runMin(w) * (5 / w.km) ** RK })).sort((x, y) => x.t - y.t);
   const best = eq.length > 1 && eq[0].t < eq[1].t * 0.78 ? eq[1] : eq[0];   // only a run wildly faster than your next best is treated as bad GPS
   const easyOnly = eq.length >= 4 && best.t > eq[Math.floor(eq.length / 2)].t * 0.95;   // no hard runs lately: you'd go ~8% faster on race day
-  const t5 = best ? best.t * (easyOnly ? 0.92 : 1) : 0, longRun = Math.max(5, ...pool.filter(w => w.s > now - 90 * 864e5).map(w => w.km), 0);
+  const runT5 = best ? best.t * (easyOnly ? 0.92 : 1) : 0;
+  // a race time you entered is a real all-out effort, so it's the anchor; a run only wins if it's faster (you got fitter)
+  const rc = data.race && data.race.s > now - 365 * 864e5 ? data.race : null, raceT5 = rc ? rc.min * (5 / rc.km) ** RK : 0;
+  const fromRace = raceT5 && (!runT5 || raceT5 <= runT5), t5 = fromRace ? raceT5 : runT5, longRun = Math.max(5, ...pool.filter(w => w.s > now - 90 * 864e5).map(w => w.km), 0);
   const raceT = d => t5 * (d / 5) ** RK * (d > longRun ? (d / longRun) ** 0.07 : 1);
   const weeks = {}; ALL.forEach(w => { const k = weekStart(w.s); weeks[k] = (weeks[k] || 0) + mins(w); });
   const bigWk = Math.max(0, ...Object.values(weeks)), longSess = ALL.reduce((b, w) => !b || mins(w) > mins(b) ? w : b, null);
@@ -800,9 +820,10 @@ function renderProgress() {
       </div>
     </section>
     ${t5 ? `<section class="card">
-      <div class="row-head"><span class="label">Race estimates</span><span>${best ? `From your ${best.w.km} km on ${when(best.w)}` : ""}</span></div>
+      <div class="row-head"><span class="label">Race estimates</span><span>${fromRace ? `From your ${rc.km} km race` : best ? `From your ${best.w.km} km on ${when(best.w)}` : ""}</span></div>
       <div class="cmp">${[["5K", 5], ["10K", 10], ["Half", 21.0975], ["Marathon", 42.195]].map(([n, d]) => `<div><span>${n}</span><b>${fmtRace(raceT(d))}</b><small>${fmtPace(raceT(d) / d)}</small></div>`).join("")}</div>
       <p class="note" style="margin:10px 0 0">Uses moving time from your last 4 months of runs. ${easyOnly ? "Your recent runs all look easy, so these assume about 8% faster on race day. " : ""}Distances past your longest recent run (${Math.round(longRun * 10) / 10} km) get extra time, since you'll fade without the long runs.</p>
+      <button class="btn ghost" style="margin-top:10px" onclick="R.rkm=null;askRace()">${rc ? "Change your race time" : "Add a race time for better estimates"}</button>
     </section>` : ""}
     <p class="note">Effort uses your watch's training load when it has one. Otherwise it's estimated from heart rate, or from the sport and duration. Everyday movement counts too: steps outside workouts, past the first 6,000 a day, add up to 20 effort a day${mvNow ? ` (${mvNow} so far this week)` : ""}.</p>
     ${a ? "" : `<button class="btn go fab" onclick="askSport()">Start activity</button>`}`;
@@ -1011,12 +1032,12 @@ function syncImport(acts, loud) {
     const s = Date.parse(a.start), e = s + a.elapsed * 1e3, extra = {};
     if (a.hr) extra.hr = a.hr; if (a.kcal) extra.kcal = Math.round(a.kcal); if (a.load) extra.load = Math.round(a.load);
     if (sport === "run" && a.m > 0) extra.km = Math.round(a.m / 10) / 100;
-    if (sport === "run" && a.mv > 0) extra.mv = a.mv;
+    if (sport === "run" && a.mv > 0) { extra.mv = a.mv; extra.el = a.elapsed; }
     let w = data.workouts.find(x => x.sid === a.id);
     if (w) { Object.assign(w, extra); continue; }
     // same session you already logged with the sticker: add the watch's numbers to it instead of a duplicate
     w = data.workouts.find(x => (!x.sid || x.sid.startsWith("hc:") !== String(a.id).startsWith("hc:")) && x.sport === sport && x.s < e + 6e5 && x.e > s - 6e5);
-    if (w) { w.sid = a.id; for (const k in extra) if (w[k] == null) w[k] = extra[k]; merged++; continue; }
+    if (w) { w.sid = a.id; for (const k in extra) if (w[k] == null || k === "km" || k === "mv" || k === "el") w[k] = extra[k]; merged++; continue; }   // the watch measures distance and time better than the phone
     data.workouts.push({ s, e, sport, sid: a.id, ...extra }); added++;
   }
   data.workouts.sort((x, y) => x.s - y.s); save(data); render();
