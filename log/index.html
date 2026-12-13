@@ -747,18 +747,19 @@ function renderProgress() {
   const span = (s, e) => { const l = ALL.filter(w => w.s >= s && w.s < e); return { n: l.length, m: l.reduce((x, w) => x + mins(w), 0), km: l.reduce((x, w) => x + (w.km || 0), 0), ef: l.reduce((x, w) => x + effort(w), 0) }; };
   const tm = span(mStart, now), lm = span(pStart, pEnd);
   const diff = (v, p, f) => { const d = v - p; return d ? `<small class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${f(Math.abs(d))}</small>` : `<small>same</small>`; };
-  // run records + race estimates (Riegel: time grows with distance^1.06)
+  // run records + race estimates (Riegel with k 1.07, which fits recreational runners better than 1.06)
   const runs = ALL.filter(w => w.sport === "run" && w.km > 0), real = runs.filter(w => w.km >= 3);
   const longest = runs.reduce((b, w) => !b || w.km > b.km ? w : b, null);
   const fastest = real.reduce((b, w) => !b || mins(w) / w.km < mins(b) / b.km ? w : b, null);
-  // race estimate: moving time only, recent runs, GPS glitches thrown out, extra slowdown past your longest run
-  const runMin = w => w.mv ? w.mv / 60 : mins(w);
-  const sane = real.filter(w => { const p = runMin(w) / w.km; return p >= 2.9 && p <= 12; });
+  // race estimate: moving time, recent runs, no GPS glitches or stop-start interval sessions, fade past your longest run
+  const runMin = w => w.mv ? w.mv / 60 : mins(w), RK = 1.07;
+  const sane = real.filter(w => { const p = runMin(w) / w.km; return p >= 3.3 && p <= 12 && mins(w) <= runMin(w) * 1.3; });
   const recentRuns = sane.filter(w => w.s > now - 120 * 864e5), pool = recentRuns.length ? recentRuns : sane;
-  const eq = pool.map(w => ({ w, t: runMin(w) * (5 / w.km) ** 1.06 })).sort((x, y) => x.t - y.t);
-  const best = eq.length > 1 && eq[0].t < eq[1].t * 0.85 ? eq[1] : eq[0];   // one run far faster than the rest is usually bad GPS
-  const t5 = best ? best.t : 0, longRun = Math.max(5, ...pool.filter(w => w.s > now - 90 * 864e5).map(w => w.km), 0);
-  const raceT = d => t5 * (d / 5) ** 1.06 * (d > longRun ? (d / longRun) ** 0.05 : 1);
+  const eq = pool.map(w => ({ w, t: runMin(w) * (5 / w.km) ** RK })).sort((x, y) => x.t - y.t);
+  const best = eq.length > 1 && eq[0].t < eq[1].t * 0.78 ? eq[1] : eq[0];   // only a run wildly faster than your next best is treated as bad GPS
+  const easyOnly = eq.length >= 4 && best.t > eq[Math.floor(eq.length / 2)].t * 0.95;   // no hard runs lately: you'd go ~8% faster on race day
+  const t5 = best ? best.t * (easyOnly ? 0.92 : 1) : 0, longRun = Math.max(5, ...pool.filter(w => w.s > now - 90 * 864e5).map(w => w.km), 0);
+  const raceT = d => t5 * (d / 5) ** RK * (d > longRun ? (d / longRun) ** 0.07 : 1);
   const weeks = {}; ALL.forEach(w => { const k = weekStart(w.s); weeks[k] = (weeks[k] || 0) + mins(w); });
   const bigWk = Math.max(0, ...Object.values(weeks)), longSess = ALL.reduce((b, w) => !b || mins(w) > mins(b) ? w : b, null);
   const when = w => new Date(w.s).toLocaleDateString("en", { month: "short", day: "numeric" });
@@ -801,7 +802,7 @@ function renderProgress() {
     ${t5 ? `<section class="card">
       <div class="row-head"><span class="label">Race estimates</span><span>${best ? `From your ${best.w.km} km on ${when(best.w)}` : ""}</span></div>
       <div class="cmp">${[["5K", 5], ["10K", 10], ["Half", 21.0975], ["Marathon", 42.195]].map(([n, d]) => `<div><span>${n}</span><b>${fmtRace(raceT(d))}</b><small>${fmtPace(raceT(d) / d)}</small></div>`).join("")}</div>
-      <p class="note" style="margin:10px 0 0">Uses moving time from your last 4 months of runs. Distances past your longest recent run (${Math.round(longRun * 10) / 10} km) get extra time for endurance. Easy runs aren't all-out, so on race day you may beat these.</p>
+      <p class="note" style="margin:10px 0 0">Uses moving time from your last 4 months of runs. ${easyOnly ? "Your recent runs all look easy, so these assume about 8% faster on race day. " : ""}Distances past your longest recent run (${Math.round(longRun * 10) / 10} km) get extra time, since you'll fade without the long runs.</p>
     </section>` : ""}
     <p class="note">Effort uses your watch's training load when it has one. Otherwise it's estimated from heart rate, or from the sport and duration. Everyday movement counts too: steps outside workouts, past the first 6,000 a day, add up to 20 effort a day${mvNow ? ` (${mvNow} so far this week)` : ""}.</p>
     ${a ? "" : `<button class="btn go fab" onclick="askSport()">Start activity</button>`}`;
