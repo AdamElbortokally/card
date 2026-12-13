@@ -1,6 +1,6 @@
 {
- "versionCode": 9,
- "versionName": "1.9",
+ "versionCode": 10,
+ "versionName": "1.10",
  "url": "https://adamelbortokally.github.io/card/logapp/TrainingLog.apk",
- "notes": "Race estimates use moving time and recent runs"
+ "notes": "Race estimates no longer throw away your fastest runs, and are more realistic for long distances"
 }
